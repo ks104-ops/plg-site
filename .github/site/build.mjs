@@ -30,6 +30,8 @@ const B = {
   monthly: 175,
   reviewKit: 79,
   extraPage: 125,
+  // Kyle's call: when true, the site says the $299 cleanup is paid after it's done.
+  payAfter: true,
   social: {
     Facebook: 'https://www.facebook.com/profile.php?id=61596163680898',
     Instagram: 'https://www.instagram.com/putnamleads/',
@@ -40,7 +42,7 @@ const B = {
 const SMS_BODY = "Hi Kyle, can you check how my business shows up? It's: ";
 const SMS = `sms:${B.phone}?&body=${encodeURIComponent(SMS_BODY)}`;
 const TOWNS = ['Palatka', 'East Palatka', 'Crescent City', 'Interlachen', 'Welaka', 'Pomona Park', 'San Mateo', 'Satsuma', 'Hollister', 'Florahome', 'Putnam Hall', 'Georgetown', 'Bostwick', 'Lake Como', 'Melrose'];
-const TRADES = ['lawn care and landscaping', 'HVAC', 'plumbing', 'roofing', 'electrical', 'pressure washing', 'pest control', 'tree service', 'fencing', 'metal fabrication'];
+const TRADES = ['lawn care and landscaping', 'HVAC', 'plumbing', 'roofing', 'electrical', 'pressure washing', 'pest control', 'tree service', 'fencing', 'metal fabrication', 'auto repair and tire shops', 'salons and barbers', 'local shops'];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const attr = (s) => esc(s);
@@ -67,6 +69,7 @@ const business = {
   name: B.name,
   legalName: B.legal,
   alternateName: 'PLG',
+  disambiguatingDescription: 'A small local marketing business in Putnam County, Florida. Not part of Putnam Investments or any other company named Putnam.',
   slogan: 'Get found. Get trusted. Get the job.',
   description: 'Veteran-owned local marketing for service businesses in Palatka and Putnam County, Florida: Google Business Profile setup and cleanup, Apple Maps and Bing listings, review replies and review requests, social posts from job photos, and visibility in AI search tools like ChatGPT, Gemini, Perplexity and Google AI Overviews.',
   url: `${SITE}/`,
@@ -96,7 +99,7 @@ const NAV = [
   ['/pricing/', 'Pricing'],
   ['/services/ai-search/', 'AI search'],
   ['/about/', 'About'],
-  ['/#faq', 'FAQ'],
+  ['/get-more-work/', 'Get more work'],
 ];
 const ICON_PHONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>';
 const ICON_TEXT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20.5l1.4-4.7A8 8 0 1 1 21 12z"/></svg>';
@@ -250,6 +253,7 @@ function footer(p) {
     <div>
       <h3>Free help</h3>
       <ul>
+        <li><a href="/get-more-work/">How to get more work, by trade</a></li>
         <li><a href="/guides/google-profile-check/">60-second Google profile check</a></li>
         <li><a href="/guides/ai-search-test/">2-minute AI search test</a></li>
         <li><a href="/#faq">Questions and answers</a></li>
@@ -279,7 +283,7 @@ function footer(p) {
 
 const crumbs = (items) => `<nav class="crumbs" aria-label="Breadcrumb"><ol>${items.map(([href, label], i) => (i === items.length - 1 ? `<li><span aria-current="page">${label}</span></li>` : `<li><a href="${href}">${label}</a></li>`)).join('')}</ol></nav>`;
 const crumbLd = (items) => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([href, label], i) => ({ '@type': 'ListItem', position: i + 1, name: strip(label), item: `${SITE}${href}` })) });
-const webPage = (p, extra = {}) => ({ '@type': 'WebPage', '@id': `${SITE}${p.path}#webpage`, url: `${SITE}${p.path}`, name: p.title, description: p.description, isPartOf: { '@id': ID.site }, about: { '@id': ID.biz }, inLanguage: 'en-US', dateModified: UPDATED, ...extra });
+const webPage = (p, extra = {}) => ({ '@type': 'WebPage', '@id': `${SITE}${p.path}#webpage`, url: `${SITE}${p.path}`, name: p.title, description: p.description, isPartOf: { '@id': ID.site }, about: { '@id': ID.biz }, inLanguage: 'en-US', dateModified: p.updated || UPDATED, ...extra });
 const faqHtml = (faqs, cls = '') => `<div class="qa">\n${faqs.map((f) => `      <details class="reveal${cls}">\n        <summary>${f.q}</summary>\n        <p>${f.a}</p>\n      </details>`).join('\n')}\n    </div>`;
 const pageHero = (items, eyebrow, h1, lede, ctas = true) => `
 <section class="page-hero" aria-labelledby="page-h">
@@ -313,8 +317,19 @@ const MONTHLY_ITEMS = [
 const TERMS_LINE = 'Month to month. Stop anytime with 30 days&rsquo; written notice.';
 const FOUNDING = `<strong>Founding 6:</strong> our first 6 monthly clients keep $${B.monthly} a month for as long as they stay.`;
 
+// The answers owners ask us most, shared by the hub and the home page.
+const MORE_WORK_FAQ = [
+  { q: 'How do I get more customers for my small business in Putnam County?', a: 'Start with the free basics: a complete Google Business Profile with the right category, hours, services and towns; real photos of your work; a Google review asked of every customer and a reply to every review; the same name and phone on Apple Maps, Bing, Facebook and Yelp; and answering calls and messages fast. Those are what Google, Apple Maps and AI tools look at.' },
+  { q: 'What&rsquo;s the fastest free thing I can do this week?', a: 'Fix your Google profile&rsquo;s hours, services and service area, then text your last ten happy customers a short, polite ask for a Google review. Both take under an hour and cost nothing.' },
+  { q: 'Do I still need this if I pay for leads from Angi, Thumbtack or HomeAdvisor?', a: 'Those can bring work, but you pay for each lead or a membership, and a lead is often sent to several businesses at once. Calls from your own Google profile cost nothing per call and keep coming. Many owners use both.' },
+  { q: 'How long until I see more calls from Google?', a: 'Fixes to your profile usually show within days once Google accepts them. More calls take longer and depend on your reviews, how far people are from you and who else is nearby. Judge it over two to three months. Your Google profile shows calls, direction requests and website clicks, so you can see for yourself.' },
+  { q: 'Can I do all of this myself?', a: 'Yes. Everything in our free guides costs nothing to do yourself. Owners hire us when they would rather spend the hours on the job.' },
+];
+const PAY_LINE = B.payAfter ? 'You pay for the cleanup after it&rsquo;s done and you&rsquo;ve seen the list of what we fixed.' : '';
+
 const PRICE_FAQ = [
   { q: 'How much does Putnam Lead Group cost?', a: `Two simple prices. The one-time cleanup is $${B.cleanup}. The optional monthly plan is $${B.monthly} a month. You&rsquo;ll know the price before any work starts.` },
+  ...(B.payAfter ? [{ q: 'When do I pay for the cleanup?', a: `After it&rsquo;s done. We do the work, send you the plain-English list of what we fixed, and then you pay the $${B.cleanup}. You never pay for work that didn&rsquo;t happen.` }] : []),
   { q: 'Is there a contract?', a: 'No long contract. The monthly plan is month to month. To stop, give us 30 days&rsquo; written notice, by email or text.' },
   { q: 'What is the Founding 6?', a: `Our first 6 monthly clients keep the $${B.monthly} a month price for as long as they stay on the plan, even if the price goes up later.` },
   { q: 'What&rsquo;s included in the $299 cleanup?', a: 'We set up or clean up your Google Business Profile, create or fix your Apple Maps, Bing and Yelp listings, match your Facebook page details, make your name, phone and website match across the main directories, set up a one-tap Google review link with a short ask you can text customers, and tidy your website wording if you have one. Google, Bing, Apple and Yelp only let the owner prove a business is theirs, so you&rsquo;ll enter a code or approve a sign-in once. After that, we do the work. You get a plain-English list of what we fixed.' },
@@ -331,6 +346,9 @@ const pages = [];
   const faqs = [
     PRICE_FAQ[0],
     PRICE_FAQ[1],
+    MORE_WORK_FAQ[3],
+    { q: 'What if it doesn&rsquo;t help my business?', a: `${PAY_LINE ? PAY_LINE + ' ' : ''}Nobody can honestly promise more calls, because Google and your customers decide that. The monthly plan is month to month, so if it isn&rsquo;t worth it to you, you stop with 30 days&rsquo; notice.` },
+    { q: 'Do you only work with contractors?', a: 'No. We also help auto repair and tire shops, salons and barbers, and local shops and markets. If customers find you on Google and call or walk in, we can help. See our <a href="/get-more-work/">free guides by trade</a>.' },
     { q: 'Do I have to learn new software?', a: 'No. After about 10 minutes giving us access at the start, you keep using your phone the way you do now. We handle the setup and the upkeep.' },
     { q: 'Do I need a website?', a: 'Not to start. Most of what we do runs off your Google Business Profile and your phone. If you have a website, we make sure it says clearly what you do and where you work.' },
     { q: 'Can you promise I&rsquo;ll be at the top of Google?', a: 'No, and be careful with anyone who does. Google decides rankings. We focus on what you can control: a complete, accurate, active profile with real reviews and fast replies.' },
@@ -340,7 +358,7 @@ const pages = [];
     { q: 'Who will I work with?', a: `${B.founder}, the founder, a Marine Corps veteran who lives in the Palatka area. No call centers and no hand-offs.` },
   ];
   const p = {
-    path: '/', file: 'index.html', priority: '1.0',
+    path: '/', file: 'index.html', priority: '1.0', updated: '2026-12-01',
     title: 'Palatka & Putnam County Local Marketing | Putnam Lead Group',
     ogTitle: 'Putnam Lead Group | Get found, get trusted, get the job',
     description: `Veteran-owned local marketing in Palatka and Putnam County, FL: a $${B.cleanup} Google profile cleanup, real reviews, AI search and a $${B.monthly}/month plan.`,
@@ -577,7 +595,7 @@ ${[
 {
   const items = [['/', 'Home'], ['/pricing/', 'Pricing']];
   const p = {
-    path: '/pricing/', file: 'pricing/index.html', priority: '0.9',
+    path: '/pricing/', file: 'pricing/index.html', priority: '0.9', updated: '2026-12-01',
     title: `Pricing: $${B.cleanup} Cleanup, $${B.monthly}/Month Plan | Putnam Lead Group`,
     description: `A $${B.cleanup} one-time Google, Apple Maps and Bing cleanup, plus an optional $${B.monthly} a month plan for Putnam County businesses. Month to month.`,
   };
@@ -596,7 +614,7 @@ ${pageHero(items, 'Pricing', `Two prices.<br>No surprises.`, `A $${B.cleanup} on
         <p class="price">$${B.cleanup}<small>one time</small></p>
         <p>For one location. Get your business showing up right everywhere customers look.</p>
         ${checks(CLEANUP_ITEMS)}
-        <p class="your-part"><strong>Your part:</strong> about 10 minutes to give us access and enter a code or two. We do the rest.</p>
+        <p class="your-part"><strong>Your part:</strong> about 10 minutes to give us access and enter a code or two. We do the rest.${PAY_LINE ? ' ' + PAY_LINE : ''}</p>
         <div class="cta-row">${bookBtn('Book a free call', 'btn btn-teal')}</div>
       </article>
       <article class="plan featured" id="monthly">
@@ -846,7 +864,7 @@ ${pageHero(items, 'Service area', 'Palatka and all of Putnam County.', 'We work 
     <p>Near Putnam County but just over the line? Call or text and ask. If we can do a good job for you, we will.</p>
 
     <h2>Businesses we work with</h2>
-    <p>Local service businesses that live on phone calls and bids, including ${TRADES.join(', ')}. If customers find you on Google and call you for a quote, we can help.</p>
+    <p>Local service businesses that live on phone calls and bids, including ${TRADES.join(', ')}. If customers find you on Google and call you for a quote, we can help. Our <a href="/get-more-work/">free guides by trade</a> show where to start.</p>
 
     <h2>Why local matters</h2>
     <p>We know the towns, the roads and the way people here pick a contractor. You deal with ${B.founder} directly, someone you can meet in person, not a call center out of state.</p>
@@ -862,7 +880,7 @@ ${pageHero(items, 'Service area', 'Palatka and all of Putnam County.', 'We work 
 {
   const items = [['/', 'Home'], ['/about/', 'About']];
   const p = {
-    path: '/about/', file: 'about/index.html', priority: '0.7', ogType: 'profile',
+    path: '/about/', file: 'about/index.html', priority: '0.7', ogType: 'profile', updated: '2026-12-01',
     title: 'About Kyle Simmons, Veteran-Owned Putnam Lead Group',
     description: `Putnam Lead Group is veteran-owned local marketing in the Palatka area, run by Marine Corps veteran ${B.founder}. No call centers, no long contracts.`,
   };
@@ -879,6 +897,7 @@ ${pageHero(items, 'About', 'Veteran-owned. Local to Putnam County.', `I&rsquo;m 
     </picture>
     <div class="prose">
       <h2 id="who-h">Why I do this</h2>
+      <p>Putnam Lead Group is named for Putnam County, Florida. It&rsquo;s a small local business, not part of Putnam Investments or any other company named Putnam.</p>
       <p>The best tradespeople in our county are usually too busy doing the work to keep up with Google, reviews and messages. Customers can&rsquo;t hire someone they can&rsquo;t find, and they won&rsquo;t wait long for a reply. I fix that part, so you can keep doing the part you&rsquo;re great at.</p>
     </div>
   </div>
@@ -1004,6 +1023,313 @@ ${pageHero(items, 'Free guide', 'Does ChatGPT recommend your business?', 'More p
     <p class="eyebrow">AI search test questions</p>
     <h2 id="faq-h">Plain answers.</h2>
     ${faqHtml(faqs)}
+  </div>
+</section>
+</main>
+`;
+  pages.push(p);
+}
+
+// GET MORE WORK: one hub page plus one hand-written guide per trade.
+// Each guide answers the question owners actually type into Google or an AI tool:
+// "How do I get more work for my [trade] business?" Every guide is written for that
+// trade (no town or trade names swapped into the same text), with no ranking promises.
+const GUIDE_UPDATED = '2026-12-01';
+const LICENSE_TIP = '<strong>Why the license number matters:</strong> Florida requires licensed contractors to show their license number in their advertising, and plenty of homeowners look it up on the state&rsquo;s MyFloridaLicense site before they call.';
+const GUIDES = [
+  {
+    slug: 'roofing', name: 'Roofing', short: 'roofers and roof truss companies',
+    title: 'How to Get More Roofing Jobs in Palatka & Putnam County | PLG',
+    description: 'A plain guide for Putnam County roofers: the free steps that bring in more roof repair and replacement calls, from your Google profile to reviews.',
+    h1: 'How to get more roofing jobs in Putnam County.',
+    answer: 'Most homeowners pick a roofer from the Google map results and the reviews, usually right after a storm or a leak. The roofers who get those calls have a complete Google profile, recent reviews with replies, photos of real roofs they finished, their license number showing, and someone who picks up or texts back fast.',
+    steps: [
+      'Finish your Google Business Profile: main category &ldquo;Roofing contractor&rdquo;, every service you want (repair, replacement, metal, shingle, inspections), and every town you&rsquo;ll drive to.',
+      'Show your Florida license number on your profile, website and truck.',
+      'Add 10 to 20 photos of roofs you finished in the area, and keep adding them.',
+      'Ask every customer for a Google review the same day you finish, and reply to every review.',
+      'Answer fast during storm season. If you&rsquo;re on a roof, a quick text back saying when you&rsquo;ll call keeps the job yours. The first roofer to respond often gets the inspection.',
+    ],
+    different: [
+      'Storm season runs June through November. Calls bunch up after a storm, so be ready before one hits: profile complete, voicemail set up, photos current.',
+      'Homeowners are wary of out-of-town storm crews. Being local, licensed and reviewed by their neighbors is your biggest edge, so make it obvious.',
+      'If you build trusses or sell to builders, you also have business buyers. They search by product, so list trusses, pole barn packages and delivery area as services.',
+      'Insurance jobs bring questions. A short questions-and-answers section on your site (&ldquo;Do you work with my insurance?&rdquo;) gives Google and AI tools something clear to repeat.',
+    ],
+    license: true,
+    faqs: [
+      { q: 'How do roofers get leads without paying for them?', a: 'Your Google Business Profile and your reviews are the biggest free source. Keep the profile complete, add real job photos, ask every customer for a review, and reply fast. Builders, real estate agents and insurance adjusters you&rsquo;ve done good work for are the next best source.' },
+      { q: 'How many Google reviews does a roofer need?', a: 'There&rsquo;s no magic number. What matters is that your reviews are real, recent and answered. A steady few new reviews a month does more than a big pile from years ago.' },
+      { q: 'Should a roofer put a license number on Google?', a: 'Yes. Florida requires licensed contractors to show their license number in advertising, and it helps nervous homeowners trust you. Put it in your Google profile description and on your website.' },
+      { q: 'What should I post on my Google profile as a roofer?', a: 'Before-and-after photos of real jobs with the town named, storm-prep reminders before hurricane season, and a quick post when you finish a job in a new neighborhood.' },
+    ],
+  },
+  {
+    slug: 'hvac', name: 'HVAC', short: 'heating and air conditioning companies',
+    title: 'How to Get More HVAC Calls in Palatka & Putnam County | PLG',
+    description: 'A plain guide for Putnam County HVAC companies: free ways to win more AC repair and install calls, from your Google profile to fast replies.',
+    h1: 'How to get more HVAC calls in Putnam County.',
+    answer: 'When the AC quits in a Florida summer, people search &ldquo;AC repair near me&rdquo; and call one of the first few names on the map. The HVAC companies that get those calls have correct hours, a complete Google profile, recent answered reviews, every town they serve listed, and a phone that gets answered, or a quick text back saying when they&rsquo;ll call.',
+    steps: [
+      'Set your main Google category to &ldquo;HVAC contractor&rdquo; and add &ldquo;Air conditioning repair service&rdquo; and the other services you want.',
+      'Get your hours exactly right, including after-hours or emergency service if you offer it. Wrong hours lose emergency calls.',
+      'List every town you serve as a service area.',
+      'Ask every customer for a review right after the job, and reply to every review.',
+      'Show your Florida license number on your profile and website.',
+    ],
+    different: [
+      'Some HVAC companies in our area already have hundreds or even thousands of reviews. You won&rsquo;t pass them this year, and you don&rsquo;t need to. Win on recent reviews, the towns they don&rsquo;t focus on, and how fast you answer.',
+      'Most HVAC calls are emergencies, so speed beats price. A missed call in July is usually a lost job.',
+      'Maintenance customers are your steadiest work. A reminder before summer and before winter, sent by you, brings them back.',
+      'People ask AI tools things like &ldquo;Who does AC repair in Crescent City?&rdquo; Naming each town on your profile and website gives those tools a clear answer.',
+    ],
+    license: true,
+    faqs: [
+      { q: 'How do HVAC companies get more customers?', a: 'Mostly from Google Maps and word of mouth. Keep your Google profile complete and your hours right, ask every customer for a review, answer every review, and answer the phone fast. Maintenance reminders keep past customers coming back.' },
+      { q: 'What Google category should an HVAC company use?', a: 'Usually &ldquo;HVAC contractor&rdquo; as the main category, with extra categories like &ldquo;Air conditioning repair service&rdquo; or &ldquo;Heating contractor&rdquo; for the work you actually do. Only pick what you really offer.' },
+      { q: 'How can a small HVAC company compete with big ones?', a: 'Be the one who answers. Fast replies, recent reviews, the towns you cover spelled out, and the owner&rsquo;s name and face on the profile all help a small company stand out against a big one.' },
+      { q: 'Do HVAC companies need a website?', a: 'It helps. A simple site that lists your services, the towns you serve, your license number and your phone gives Google and AI tools something clear to read. Your Google profile still matters most.' },
+    ],
+  },
+  {
+    slug: 'lawn-care-landscaping', name: 'Lawn care and landscaping', short: 'lawn care, landscaping and land clearing crews',
+    title: 'How to Get More Lawn Care Customers in Putnam County, FL | PLG',
+    description: 'A plain guide for Putnam County lawn care and landscaping crews: free ways to fill your route with more regular customers close to home.',
+    h1: 'How to get more lawn care and landscaping customers in Putnam County.',
+    answer: 'Lawn care customers mostly come from neighbors, Facebook groups and the Google map results. The crews that fill their routes have a Google profile set up as a service-area business, photos of real yards, recent reviews, and they ask for work near the yards they already mow so the route stays tight.',
+    steps: [
+      'Set up your Google profile as a service-area business. If you work from home, hide your home address and list the towns you cover instead.',
+      'Add before-and-after photos of real yards, with the town named, every month.',
+      'Ask every regular customer for a Google review once, and reply to every review.',
+      'Ask happy customers to tell their neighbors. A full street is a more profitable route.',
+      'Answer messages the same day. Many people send the same request to two or three crews and go with whoever answers first.',
+    ],
+    different: [
+      'Route density is money. Ten yards on one road beat ten yards across the county, so aim your asks at the neighborhoods you already drive.',
+      'Local Facebook groups and Nextdoor are where a lot of people here ask &ldquo;Who mows in Interlachen?&rdquo; Answer as yourself, with a photo, not an ad.',
+      'If you also do land clearing, mulching or site work, list those as separate services. People searching for land clearing are a different customer than people who want a weekly mow.',
+      'Seasonal posts help: spring cleanups, summer growth, fall leaf and storm cleanup.',
+    ],
+    license: false,
+    faqs: [
+      { q: 'How do I get more lawn care customers fast?', a: 'Ask your current customers to tell their neighbors, answer every message the same day, and make sure your Google profile shows the towns you cover and real photos of your work. Those cost nothing and work quickly.' },
+      { q: 'Should a lawn care business show its home address on Google?', a: 'No, if customers don&rsquo;t come to you. Google lets you hide your address and list a service area instead. That&rsquo;s the right setup for most lawn crews.' },
+      { q: 'Do door hangers and flyers still work for lawn care?', a: 'They can, especially on the same street as a yard you already mow. Put a QR code on them that opens your Google reviews, so people can see your work before they call.' },
+      { q: 'How do landscapers show up in AI search?', a: 'AI tools repeat what&rsquo;s published about you. Spell out your services and towns on your Google profile and website, keep your name and phone the same everywhere, and keep real reviews coming in.' },
+    ],
+  },
+  {
+    slug: 'contractors', name: 'Contractors and fabricators', short: 'builders, remodelers, site work, fencing and metal fabrication shops',
+    title: 'How to Get More Contractor Jobs and Bids in Putnam County | PLG',
+    description: 'A plain guide for Putnam County builders, site work, fencing and fabrication shops: free ways to win more bids from homeowners and businesses.',
+    h1: 'How to get more contractor jobs and bids in Putnam County.',
+    answer: 'Contractors win most new work from referrals, the Google map results and bid lists. Homeowners and businesses check your Google profile, your photos of finished work and your license before they ask for a bid. The contractors who get the call make it easy to see their work, their license and how to send a job.',
+    steps: [
+      'List each kind of work you want as its own service on Google, like fencing, gates, pole barns, site prep or custom fabrication.',
+      'Post photos of finished jobs with the town named. Commercial buyers judge you by them.',
+      'Show your Florida license number on your profile and website if your trade requires one.',
+      'Make sending a job easy: a clear way to request a bid, with photos and a phone number.',
+      'Ask every finished customer for a Google review, and ask builders and businesses you&rsquo;ve worked for to send you referrals.',
+    ],
+    different: [
+      'Two kinds of buyers find you differently. Homeowners use Google and Facebook. Businesses, builders and buyers of fabricated parts often search directories and supplier sites, so a free business listing on a site like Thomasnet can matter for a fabrication shop.',
+      'Cities, the county and the school district post bids publicly. Getting on their vendor lists puts you in front of work you&rsquo;d never hear about otherwise.',
+      'Big jobs take time to decide. A friendly check-in a week after you send a bid wins more of them than a lower price.',
+      'Your best marketing is a job site. A clean truck sign and a yard sign, where the customer allows one, get noticed.',
+    ],
+    license: true,
+    faqs: [
+      { q: 'How do small contractors get more jobs?', a: 'Referrals first, then the Google map results. Keep your Google profile complete with photos of real finished work, ask every customer for a review, follow up on every bid, and get on the vendor lists for local governments if you want public work.' },
+      { q: 'How do I get on bid lists in Putnam County?', a: 'Local governments and school districts post bid opportunities and keep vendor lists. Check the purchasing pages for the county, the cities you work in and the school district, and register as a vendor with each one.' },
+      { q: 'Does a metal fabrication shop need a Google profile?', a: 'Yes. Even business buyers often check Google for photos, hours and reviews before they call. List the kinds of work you do, add photos of real parts and projects, and keep your hours right.' },
+      { q: 'How do I follow up on a bid without being pushy?', a: 'Send one short, friendly message about a week after the bid: thank them, offer to answer questions, and say when you could start. Most people appreciate it.' },
+    ],
+  },
+  {
+    slug: 'auto-repair-tire-shops', name: 'Auto repair and tire shops', short: 'mechanics, tire shops and auto service',
+    title: 'More Customers for Your Tire or Auto Shop in Palatka | PLG',
+    description: 'A plain guide for Putnam County auto repair and tire shops: free ways to get more drivers to pick you on Google Maps, Apple Maps and AI search.',
+    h1: 'How to get more customers for your auto repair or tire shop.',
+    answer: 'Drivers with a flat or a warning light search &ldquo;tire shop near me&rdquo; or &ldquo;mechanic open now&rdquo; and pick from the map. The shops that get picked show correct hours, a complete list of services, recent answered reviews, and they show up on Apple Maps too, since iPhone drivers often use it in the car.',
+    steps: [
+      'Get your hours right, including Saturdays and holidays. &ldquo;Open now&rdquo; is how many drivers choose.',
+      'List every service you do on Google: tires, alignments, brakes, oil changes, diagnostics, and so on.',
+      'Claim your free Apple Maps listing and match it to Google.',
+      'Ask every customer for a Google review at pickup, and reply to every review.',
+      'Answer the price questions people ask in reviews and messages. Clear answers build trust.',
+    ],
+    different: [
+      'Many drivers use the map built into their car or iPhone, not a web browser. Apple Maps and Google Maps matter more for you than a fancy website.',
+      'Trust is everything in auto repair. Reviews that mention honest pricing or a fair diagnosis are gold, so reply to them and thank people by name.',
+      'Photos of your shop, your bays and your team help a stranger feel safe pulling in.',
+      'If you sell tire brands or offer road service, say so on your profile. People search for those exact words.',
+    ],
+    license: false,
+    faqs: [
+      { q: 'How do auto repair shops get more customers?', a: 'From Google Maps, Apple Maps and word of mouth. Keep your hours and services right, show photos of your shop, ask every customer for a review, and answer every review, especially the critical ones.' },
+      { q: 'Why does my shop not show up for &ldquo;open now&rdquo;?', a: 'Usually because your hours are missing, wrong or not set for that day. Check your regular hours and your holiday hours on Google and Apple Maps.' },
+      { q: 'Should an auto shop answer bad reviews?', a: 'Yes, calmly. Thank them, don&rsquo;t argue, and offer to make it right by phone. Future customers read your reply as much as the review.' },
+      { q: 'Does a tire shop need to be on Apple Maps?', a: 'Yes. A lot of drivers use Apple Maps through their iPhone or car. Claiming your free listing makes sure your hours and phone are right there.' },
+    ],
+  },
+  {
+    slug: 'salons-barbers', name: 'Salons and barbers', short: 'hair salons, barbershops, nail and spa businesses',
+    title: 'How to Get More Salon and Barber Clients in Palatka, FL | PLG',
+    description: 'A plain guide for Putnam County salons, barbershops and spas: free ways to fill more chairs from Google, Instagram and repeat clients.',
+    h1: 'How to get more salon and barbershop clients.',
+    answer: 'New clients find salons and barbers on Google Maps and Instagram, then book whoever makes it easiest. The shops that fill chairs show real photos of their work, have a booking link right on their Google profile, keep hours current, and get regular clients to leave reviews.',
+    steps: [
+      'Add your booking link to your Google profile so people can book in one tap.',
+      'List your services and your stylists or barbers by name where you can.',
+      'Post real photos of your work every week on Google and Instagram, with the client&rsquo;s OK.',
+      'Ask regular clients for a Google review once, and reply to every review.',
+      'Keep hours current, including holidays and days you close early.',
+    ],
+    different: [
+      'Your work is visual. Fresh photos of real cuts, color and nails sell more than any ad.',
+      'Repeat visits are where the money is. A rebooking reminder through your booking app brings people back on time.',
+      'People search by service and by person: &ldquo;balayage Palatka&rdquo; or a stylist&rsquo;s name. Naming both helps them find you.',
+      'Walk-ins matter for barbers. If you take them, say so on your profile and keep your hours exact.',
+    ],
+    license: false,
+    faqs: [
+      { q: 'How do I get more clients for my salon?', a: 'Make booking one tap from your Google profile, post real photos of your work every week, ask regular clients for reviews, and use your booking app&rsquo;s reminders to bring clients back on time.' },
+      { q: 'Can I add a booking link to Google?', a: 'Yes. Google lets you add an appointment or booking link to your business profile, so people can book without calling.' },
+      { q: 'Should a barbershop list walk-ins on Google?', a: 'If you take walk-ins, yes. Say so in your description and keep your hours exact, so people don&rsquo;t drive over to a closed door.' },
+      { q: 'Do salons need a website?', a: 'Not always. A complete Google profile, a booking link and an active Instagram cover most of it. A simple site helps if you want to show up for specific services and in AI answers.' },
+    ],
+  },
+  {
+    slug: 'local-shops', name: 'Local shops and markets', short: 'boutiques, markets, gift shops and other storefronts',
+    title: 'How to Get More Customers in the Door: Palatka Shops | PLG',
+    description: 'A plain guide for Putnam County boutiques, markets and storefronts: free ways to get more locals and visitors through your door.',
+    h1: 'How to get more customers through the door of your local shop.',
+    answer: 'Shoppers decide whether a local store is worth the drive by checking Google Maps: are you open, what do you sell, and does it look good. The shops that get the visit keep hours exact, post photos of what&rsquo;s on the shelves, share events and new arrivals, and show up on Apple Maps for visitors.',
+    steps: [
+      'Keep regular, holiday and event hours exact on Google and Apple Maps.',
+      'Add photos of your storefront, your shelves and your best sellers, and refresh them monthly.',
+      'Use Google posts for new arrivals, sales and events.',
+      'Ask happy shoppers for a Google review with a QR code at the register, and reply to every review.',
+      'Describe what you sell in plain words, like &ldquo;local honey, gifts and home decor&rdquo;, so search and AI tools know when to mention you.',
+    ],
+    different: [
+      'Visitors find you on their phones. People in town for the Azalea Festival, the river or a weekend trip check Maps for &ldquo;gift shop near me&rdquo;.',
+      'A storefront photo helps people find the door. Many visitors judge a shop by its first photo.',
+      'Events, sales and new arrivals give people a reason to come back. Post them where people already look.',
+      'Shopping small is a reason to choose you. Say what makes you local, like local makers or family-owned.',
+    ],
+    license: false,
+    faqs: [
+      { q: 'How do I get more customers into my small shop?', a: 'Keep your hours exact on Google and Apple Maps, post photos of what you sell, share events and new arrivals, and ask happy shoppers for reviews with a QR code at the register.' },
+      { q: 'Can I show my products on Google?', a: 'Many shops can add products and photos to their Google Business Profile. Even without that, photos of your shelves and best sellers show shoppers what to expect.' },
+      { q: 'Does a shop need to be on Apple Maps?', a: 'Yes. Visitors with iPhones often search Apple Maps. Claim your free Apple Maps listing and match your hours to Google.' },
+      { q: 'What should a boutique post on Google?', a: 'New arrivals, sales, holiday hours and events. A short post with one good photo once a week keeps your profile looking open and active.' },
+    ],
+  },
+];
+
+
+// HUB
+{
+  const items = [['/', 'Home'], ['/get-more-work/', 'Get more work']];
+  const faqs = [
+    ...MORE_WORK_FAQ,
+    { q: 'Is $299 worth it for a small business like mine?', a: `Only you can answer that, so here&rsquo;s an easy way to think about it: what is one new regular customer worth to you over a year? Compare that to $${B.cleanup}. We can&rsquo;t promise new customers, and if we don&rsquo;t think the cleanup is worth it for your business, we&rsquo;ll tell you on the free call.` },
+    { q: 'How are you different from other marketing companies?', a: `Three things you can check before you call: our prices are posted, there&rsquo;s no long contract, and you deal with ${B.founder}, who lives here. Some agencies that advertise in Palatka are based in other cities and only quote after a sales call.` },
+  ];
+  const p = {
+    path: '/get-more-work/', file: 'get-more-work/index.html', priority: '0.9', updated: GUIDE_UPDATED, ogType: 'article',
+    title: 'How to Get More Work for Your Putnam County Business | PLG',
+    description: 'Free, plain guides for Palatka and Putnam County roofers, HVAC, lawn care, contractors, auto shops, salons and shops: how to get more calls.',
+  };
+  p.schema = [business, webPage(p, { '@type': 'CollectionPage', hasPart: GUIDES.map((g) => ({ '@id': `${SITE}/get-more-work/${g.slug}/#article` })) }), crumbLd(items), faqLd(faqs)];
+  p.body = `
+<main id="main">
+${pageHero(items, 'Free guides', 'How to get more work for your business in Putnam County.', 'Plain answers to the question we hear most from owners here: &ldquo;How do I get more calls?&rdquo; Most of it is free to do yourself. Pick your trade below.', false)}
+
+<section class="section tight" aria-labelledby="short-h">
+  <div class="wrap prose">
+    <h2 id="short-h">The short answer</h2>
+    <p>For most local businesses in Palatka and Putnam County, new customers come from three places: the Google map results, reviews from people they trust, and word of mouth. The businesses that get the call do five things well:</p>
+    <ol>
+      <li><strong>A complete Google Business Profile.</strong> Right category, exact hours, every service, every town you cover, real photos.</li>
+      <li><strong>Real, recent reviews.</strong> Ask every customer the same way, and reply to every review.</li>
+      <li><strong>The same facts everywhere.</strong> Same name, phone and website on Google, Apple Maps, Bing, Facebook and Yelp.</li>
+      <li><strong>Fast replies.</strong> Many customers go with whoever calls or texts back first.</li>
+      <li><strong>Proof you&rsquo;re local and legit.</strong> Your face, your license number if your trade needs one, and photos of real jobs here.</li>
+    </ol>
+    <p>That&rsquo;s also what AI tools like ChatGPT, Gemini and Google&rsquo;s AI answers read when someone asks them for a recommendation.</p>
+
+    <h2 id="trades-h">Guides by trade</h2>
+    <ul>
+${GUIDES.map((g) => `      <li><a href="/get-more-work/${g.slug}/"><strong>${g.name}</strong></a>: for ${g.short}.</li>`).join('\n')}
+    </ul>
+    <p>Don&rsquo;t see your trade? The short answer above works for almost any local business. Or text me your business name and I&rsquo;ll tell you the three things I&rsquo;d fix first, free.</p>
+
+    <h2>Do it yourself, or have us do it</h2>
+    <p>Everything above is free to do yourself, and our guides show you how. If you&rsquo;d rather spend the time on the job, our <a href="/pricing/#cleanup">$${B.cleanup} one-time cleanup</a> does the setup and the <a href="/pricing/#monthly">$${B.monthly} a month plan</a> keeps it fresh. ${B.payAfter ? 'You pay for the cleanup after it&rsquo;s done and you&rsquo;ve seen the list of what we fixed.' : ''}</p>
+    <div class="cta-row"><a class="btn" href="${attr(SMS)}">Text ${B.phoneTxt}</a> ${bookBtn('or book a free 15-min call', 'link-arrow')}</div>
+    <p class="updated">By ${B.founder} &middot; Updated December 1, 2026</p>
+  </div>
+</section>
+
+<section class="section faq" aria-labelledby="faq-h">
+  <div class="wrap narrow">
+    <p class="eyebrow">Questions owners ask</p>
+    <h2 id="faq-h">Straight answers.</h2>
+    ${faqHtml(faqs)}
+  </div>
+</section>
+</main>
+`;
+  pages.push(p);
+}
+
+// ONE GUIDE PER TRADE
+for (const g of GUIDES) {
+  const path = `/get-more-work/${g.slug}/`;
+  const items = [['/', 'Home'], ['/get-more-work/', 'Get more work'], [path, g.name]];
+  const p = {
+    path, file: `get-more-work/${g.slug}/index.html`, priority: '0.8', updated: GUIDE_UPDATED, ogType: 'article',
+    title: g.title, description: g.description,
+  };
+  p.schema = [
+    business,
+    webPage(p),
+    crumbLd(items),
+    { '@type': 'Article', '@id': `${SITE}${path}#article`, headline: strip(g.h1).replace(/\.$/, ''), description: g.description, abstract: strip(g.answer), author: { '@id': ID.kyle }, publisher: { '@id': ID.biz }, datePublished: GUIDE_UPDATED, dateModified: GUIDE_UPDATED, mainEntityOfPage: { '@id': `${SITE}${path}#webpage` }, image: `${SITE}/assets/brand/PLG-open-graph-1200x630.jpg`, inLanguage: 'en-US', about: { '@type': 'Thing', name: `Marketing for ${g.short}` }, audience: { '@type': 'BusinessAudience', name: `${g.name} businesses in Putnam County, Florida` }, isPartOf: { '@id': `${SITE}/get-more-work/#webpage` } },
+    faqLd(g.faqs),
+  ];
+  p.body = `
+<main id="main">
+${pageHero(items, `Free guide &middot; ${g.name}`, g.h1, g.answer, false)}
+
+<section class="section tight" aria-labelledby="steps-h">
+  <div class="wrap prose">
+    <h2 id="steps-h">Five things to do first</h2>
+    <ol>
+${g.steps.map((s) => `      <li>${s}</li>`).join('\n')}
+    </ol>
+    ${g.license ? `<p class="note">${LICENSE_TIP}</p>` : ''}
+
+    <h2>What&rsquo;s different for ${g.short}</h2>
+    <ul>
+${g.different.map((s) => `      <li>${s}</li>`).join('\n')}
+    </ul>
+
+    <h2>Want a second set of eyes?</h2>
+    <p>Text me your business name. I&rsquo;ll look you up the way a new customer would, on Google, Apple Maps and in AI search, and text back the three things I&rsquo;d fix first. Free, whether or not you ever hire us.</p>
+    <p>If you&rsquo;d rather hand it off, the <a href="/pricing/#cleanup">$${B.cleanup} one-time cleanup</a> does the setup above for you${B.payAfter ? ', and you pay after it&rsquo;s done' : ''}. No promise of rankings, just the work done right.</p>
+    <div class="cta-row"><a class="btn" href="${attr(SMS)}">Text ${B.phoneTxt}</a> <a class="link-arrow" href="/get-more-work/">All guides</a></div>
+    <p class="updated">By ${B.founder} &middot; Updated December 1, 2026</p>
+  </div>
+</section>
+
+<section class="section faq" aria-labelledby="faq-h">
+  <div class="wrap narrow">
+    <p class="eyebrow">${g.name} questions</p>
+    <h2 id="faq-h">Straight answers.</h2>
+    ${faqHtml(g.faqs)}
   </div>
 </section>
 </main>
@@ -1159,7 +1485,7 @@ for (const p of pages) {
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.filter((p) => p.sitemap !== false).map((p) => `  <url><loc>${SITE}${p.path}</loc><lastmod>${UPDATED}</lastmod><priority>${p.priority}</priority></url>`).join('\n')}
+${pages.filter((p) => p.sitemap !== false).map((p) => `  <url><loc>${SITE}${p.path}</loc><lastmod>${p.updated || UPDATED}</lastmod><priority>${p.priority}</priority></url>`).join('\n')}
 </urlset>
 `;
 writeFileSync(join(ROOT, 'sitemap.xml'), sitemap);
@@ -1167,6 +1493,8 @@ writeFileSync(join(ROOT, 'sitemap.xml'), sitemap);
 const llms = `# ${B.name}
 
 > ${B.name} (PLG) is a veteran-owned local marketing business in Palatka, Putnam County, Florida, run by ${B.founder}, a Marine Corps veteran. It helps local service businesses such as lawn care, HVAC, plumbing, roofing and other contractors get found on Google, Apple Maps, Bing and AI search tools, earn real reviews, and reply to new leads fast.
+
+Putnam Lead Group is named for Putnam County, Florida. It is a small local business and is not part of Putnam Investments or any other company named Putnam.
 
 ## Key facts
 
@@ -1182,7 +1510,7 @@ const llms = `# ${B.name}
 ## Pricing
 
 - One-time cleanup: $${B.cleanup}. Google Business Profile setup or cleanup, Apple Maps, Bing and Yelp listings, Facebook page details matched, matching name, phone and website on the main directories, a one-tap Google review link and a short ask the owner texts customers, help recovering a lost Google profile, and website wording fixes if the business has a site. One location. The owner spends about 10 minutes giving PLG access (adding PLG as a manager or user and entering any ownership code Google, Bing, Apple or Yelp sends); PLG does the rest.
-- Keep It Fresh monthly plan: $${B.monthly} a month, month to month, stop with 30 days' written notice. A Google post every week, job photos added, every review answered, holiday hours handled and a plain-English monthly report. Founding 6: the first 6 monthly clients keep $${B.monthly} a month for as long as they stay.
+${B.payAfter ? '- When the cleanup is paid: after the work is done and the owner has seen the list of what was fixed.\n' : ''}- Keep It Fresh monthly plan: $${B.monthly} a month, month to month, stop with 30 days' written notice. A Google post every week, job photos added, every review answered, holiday hours handled and a plain-English monthly report. Founding 6: the first 6 monthly clients keep $${B.monthly} a month for as long as they stay.
 - Add-on, review kit: $${B.reviewKit} one time. A QR code to the business's Google review page, a printable review card and counter sign, three short review-ask messages in the owner's voice, and a one-page sheet on when to ask. Printing billed at cost. Real reviews only.
 - Add-on, extra website page: $${B.extraPage} per page. One new service or town page on the client's existing website, with the wording, job photos, search title and description, menu link and phone check included.
 - Follow-up automations such as missed-call text-back are not part of the posted plans yet. PLG does not send texts to a client's customers.
@@ -1194,6 +1522,14 @@ const llms = `# ${B.name}
 - Real reviews only. PLG never writes, buys, fakes or incentivizes reviews.
 - PLG does not promise Google rankings or AI recommendations.
 - Client accounts stay in the client's name; PLG works as a removable manager.
+
+## Common questions from local business owners
+
+${MORE_WORK_FAQ.map((f) => `### ${strip(f.q)}\n\n${strip(f.a)}\n`).join('\n')}
+## Guides: how to get more work, by trade
+
+- [How to get more work for your business in Putnam County](${SITE}/get-more-work/): the short answer for any local business
+${GUIDES.map((g) => `- [${g.name}](${SITE}/get-more-work/${g.slug}/): ${strip(g.answer)}`).join('\n')}
 
 ## Pages
 
