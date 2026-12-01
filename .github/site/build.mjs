@@ -1054,11 +1054,11 @@ const GUIDES = [
       'Storm season runs June through November. Calls bunch up after a storm, so be ready before one hits: profile complete, voicemail set up, photos current.',
       'Homeowners are wary of out-of-town storm crews. Being local, licensed and reviewed by their neighbors is your biggest edge, so make it obvious.',
       'If you build trusses or sell to builders, you also have business buyers. They search by product, so list trusses, pole barn packages and delivery area as services.',
-      'Insurance jobs bring questions. A short questions-and-answers section on your site (&ldquo;Do you work with my insurance?&rdquo;) gives Google and AI tools something clear to repeat.',
+      'Insurance jobs bring questions, and Florida law limits how roofers market them: no gifts, cash or deductible waivers in exchange for a roof inspection or a claim, no paying for referrals on insurance work, and a required notice if you encourage a claim. A plain questions-and-answers section on your site (&ldquo;Do you work with my insurance?&rdquo;) is fine. Check any insurance ad against the rules before it runs.',
     ],
     license: true,
     faqs: [
-      { q: 'How do roofers get leads without paying for them?', a: 'Your Google Business Profile and your reviews are the biggest free source. Keep the profile complete, add real job photos, ask every customer for a review, and reply fast. Builders, real estate agents and insurance adjusters you&rsquo;ve done good work for are the next best source.' },
+      { q: 'How do roofers get leads without paying for them?', a: 'Your Google Business Profile and your reviews are the biggest free source. Keep the profile complete, add real job photos, ask every customer for a review, and reply fast. Builders, real estate agents and home inspectors you&rsquo;ve done good work for are the next best source.' },
       { q: 'How many Google reviews does a roofer need?', a: 'There&rsquo;s no magic number. What matters is that your reviews are real, recent and answered. A steady few new reviews a month does more than a big pile from years ago.' },
       { q: 'Should a roofer put a license number on Google?', a: 'Yes. Florida requires licensed contractors to show their license number in advertising, and it helps nervous homeowners trust you. Put it in your Google profile description and on your website.' },
       { q: 'What should I post on my Google profile as a roofer?', a: 'Before-and-after photos of real jobs with the town named, storm-prep reminders before hurricane season, and a quick post when you finish a job in a new neighborhood.' },
@@ -1235,7 +1235,7 @@ const GUIDES = [
   const faqs = [
     ...MORE_WORK_FAQ,
     { q: 'Is $299 worth it for a small business like mine?', a: `Only you can answer that, so here&rsquo;s an easy way to think about it: what is one new regular customer worth to you over a year? Compare that to $${B.cleanup}. We can&rsquo;t promise new customers, and if we don&rsquo;t think the cleanup is worth it for your business, we&rsquo;ll tell you on the free call.` },
-    { q: 'How are you different from other marketing companies?', a: `Three things you can check before you call: our prices are posted, there&rsquo;s no long contract, and you deal with ${B.founder}, who lives here. Some agencies that advertise in Palatka are based in other cities and only quote after a sales call.` },
+    { q: 'How are you different from other marketing companies?', a: `Things you can check before you call: our prices are posted, the cleanup is $${B.cleanup} one time with no setup fee${B.payAfter ? ', you pay for it after it&rsquo;s done' : ''}, the monthly plan has no long contract, and you deal with ${B.founder}, who lives here. Some agencies that advertise in Palatka are based in other cities and only quote after a sales call.` },
   ];
   const p = {
     path: '/get-more-work/', file: 'get-more-work/index.html', priority: '0.9', updated: GUIDE_UPDATED, ogType: 'article',
@@ -1513,6 +1513,7 @@ Putnam Lead Group is named for Putnam County, Florida. It is a small local busin
 ${B.payAfter ? '- When the cleanup is paid: after the work is done and the owner has seen the list of what was fixed.\n' : ''}- Keep It Fresh monthly plan: $${B.monthly} a month, month to month, stop with 30 days' written notice. A Google post every week, job photos added, every review answered, holiday hours handled and a plain-English monthly report. Founding 6: the first 6 monthly clients keep $${B.monthly} a month for as long as they stay.
 - Add-on, review kit: $${B.reviewKit} one time. A QR code to the business's Google review page, a printable review card and counter sign, three short review-ask messages in the owner's voice, and a one-page sheet on when to ask. Printing billed at cost. Real reviews only.
 - Add-on, extra website page: $${B.extraPage} per page. One new service or town page on the client's existing website, with the wording, job photos, search title and description, menu link and phone check included.
+- No setup fees. The cleanup is a one-time price, not a monthly charge.
 - Follow-up automations such as missed-call text-back are not part of the posted plans yet. PLG does not send texts to a client's customers.
 - Not included: new website builds, paid ads, paid tools, or any promise of rankings or lead counts.
 
