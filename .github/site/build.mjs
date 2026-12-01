@@ -297,7 +297,7 @@ const checks = (items) => `<ul class="checks">\n${items.map((i) => `        <li>
 const CLEANUP_ITEMS = [
   'Your Google Business Profile set up or cleaned up: name, hours, services, service areas, categories and photos',
   'Apple Maps, Bing and Yelp listings created or corrected, and your Facebook page details matched',
-  'Your name, phone and website made to match on the main directories',
+  'Your name, phone and website made to match on the main free directories. If one needs you to claim it first, we&rsquo;ll tell you exactly what to tap.',
   'A one-tap Google review link and a short, honest ask you can text every customer',
   'Help getting back a Google profile you lost access to',
   'If you have a website: wording that says what you do and where, and Google and Bing able to read it',
@@ -305,7 +305,7 @@ const CLEANUP_ITEMS = [
 ];
 const MONTHLY_ITEMS = [
   'A new post on your Google profile every week',
-  'Your job photos added to your profile',
+  'Job photos you text us, added to your profile',
   'Every Google review answered, in your business&rsquo;s name',
   'Holiday hours set before every holiday',
   'A short, plain-English report each month: what we did and what changed',
@@ -317,8 +317,8 @@ const PRICE_FAQ = [
   { q: 'How much does Putnam Lead Group cost?', a: `Two simple prices. The one-time cleanup is $${B.cleanup}. The optional monthly plan is $${B.monthly} a month. You&rsquo;ll know the price before any work starts.` },
   { q: 'Is there a contract?', a: 'No long contract. The monthly plan is month to month. To stop, give us 30 days&rsquo; written notice, by email or text.' },
   { q: 'What is the Founding 6?', a: `Our first 6 monthly clients keep the $${B.monthly} a month price for as long as they stay on the plan, even if the price goes up later.` },
-  { q: 'What&rsquo;s included in the $299 cleanup?', a: 'We set up or clean up your Google Business Profile, create or fix your Apple Maps, Bing and Yelp listings, match your Facebook page details, make your name, phone and website match across the main directories, set up a one-tap Google review link with a short ask you can text customers, and tidy your website wording if you have one. You get a plain-English list of what we fixed.' },
-  { q: 'What does the $175 a month plan do?', a: 'The Keep It Fresh plan keeps your profile active after the cleanup: a new Google post every week, your job photos added, every review answered, holiday hours set, and a short plain-English report each month.' },
+  { q: 'What&rsquo;s included in the $299 cleanup?', a: 'We set up or clean up your Google Business Profile, create or fix your Apple Maps, Bing and Yelp listings, match your Facebook page details, make your name, phone and website match across the main directories, set up a one-tap Google review link with a short ask you can text customers, and tidy your website wording if you have one. Google, Bing, Apple and Yelp only let the owner prove a business is theirs, so you&rsquo;ll enter a code or approve a sign-in once. After that, we do the work. You get a plain-English list of what we fixed.' },
+  { q: 'What does the $175 a month plan do?', a: 'The Keep It Fresh plan keeps your profile active after the cleanup: a new Google post every week, the job photos you text us added, every review answered, holiday hours set, and a short plain-English report each month.' },
   { q: 'What&rsquo;s not included?', a: 'Building a brand-new website, paid ads, paid tools or directory upgrades, and any promise of rankings or a number of leads. If you ever need one of those, we&rsquo;ll quote it first.' },
   { q: 'Do I keep my accounts?', a: 'Yes. Your Google profile, listings, website and social accounts stay in your name. We work as a manager you can remove at any time.' },
 ];
@@ -331,7 +331,7 @@ const pages = [];
   const faqs = [
     PRICE_FAQ[0],
     PRICE_FAQ[1],
-    { q: 'Do I have to learn new software?', a: 'No. You keep using your phone the way you do now. We handle the setup and the upkeep.' },
+    { q: 'Do I have to learn new software?', a: 'No. After about 10 minutes giving us access at the start, you keep using your phone the way you do now. We handle the setup and the upkeep.' },
     { q: 'Do I need a website?', a: 'Not to start. Most of what we do runs off your Google Business Profile and your phone. If you have a website, we make sure it says clearly what you do and where you work.' },
     { q: 'Can you promise I&rsquo;ll be at the top of Google?', a: 'No, and be careful with anyone who does. Google decides rankings. We focus on what you can control: a complete, accurate, active profile with real reviews and fast replies.' },
     { q: 'Are the reviews real?', a: 'Always. We only ask your actual customers, we never offer anything in exchange, and we never write, buy or fake reviews.' },
@@ -355,7 +355,7 @@ const pages = [];
   <div class="wrap hero-copy">
     <p class="eyebrow">Veteran-owned &middot; Palatka &amp; Putnam County, FL</p>
     <h1 id="hero-h">Get found.<br>Get trusted.<br><span class="grad">Get the job.</span></h1>
-    <p class="lede">Local marketing for Putnam County service businesses. We get you showing up on Google Maps and in AI search, earning more real reviews, and making it one tap for a new customer to call you.</p>
+    <p class="lede">Local marketing for Putnam County service businesses. We help you show up on Google Maps and in AI search, earn more real reviews, and make it one tap for a new customer to call you.</p>
     <p class="trades">For lawn care, HVAC, plumbing, roofing and other contractors in Palatka and across Putnam County.</p>
     <div class="cta-row">
       ${bookBtn()}
@@ -393,7 +393,7 @@ const pages = [];
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
         <h3>Show up when locals search.</h3>
         <p>We set up or clean up your Google Business Profile, plus Apple Maps and Bing: correct hours, services, photos and service areas, so the right people find you and see a business that&rsquo;s open and active.</p>
-        <p class="change"><b>What changes:</b> more people searching &ldquo;near me&rdquo; see you, and calling you is one tap away.</p>
+        <p class="change"><b>What changes:</b> people searching &ldquo;near me&rdquo; find a complete, open-for-business profile, and calling you is one tap away.</p>
         <a class="link-arrow" href="/services/google-business-profile/">Google profile cleanup</a>
       </article>
 
@@ -408,7 +408,7 @@ const pages = [];
       <article class="tile reveal">
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>
         <h3>Turn customers into reviews.</h3>
-        <p>Every review gets a thoughtful reply. Every customer gets the same easy, polite ask. Real reviews only, never fake or bought.</p>
+        <p>Every review gets a thoughtful reply. You get a short, polite ask to send every customer. Real reviews only, never fake or bought.</p>
         <p class="change"><b>What changes:</b> a profile that looks cared for, with fresh reviews that help strangers trust you.</p>
         <a class="link-arrow" href="/services/reviews/">Review help</a>
       </article>
@@ -499,7 +499,7 @@ ${[
       <li class="step reveal">
         <span class="num" aria-hidden="true">02</span>
         <h3>We clean it up.</h3>
-        <p>You add us as a manager and text us job photos. We fix your profile, listings and website wording, and handle reviews and content from there.</p>
+        <p>You spend about 10 minutes giving us access, then text us job photos. We do the rest: we fix your profile, listings and website wording, and handle reviews and content from there.</p>
       </li>
       <li class="step reveal">
         <span class="num" aria-hidden="true">03</span>
@@ -523,6 +523,7 @@ ${[
         <p class="price">$${B.cleanup}<small>one time</small></p>
         <p>Get your business showing up right everywhere customers look.</p>
         ${checks(CLEANUP_ITEMS.slice(0, 4))}
+        <p class="your-part"><strong>Your part:</strong> about 10 minutes to give us access and enter a code or two. We do the rest.</p>
         <div class="cta-row">${bookBtn('Book a free call', 'btn btn-teal')}</div>
       </article>
       <article class="plan featured reveal">
@@ -595,6 +596,7 @@ ${pageHero(items, 'Pricing', `Two prices.<br>No surprises.`, `A $${B.cleanup} on
         <p class="price">$${B.cleanup}<small>one time</small></p>
         <p>For one location. Get your business showing up right everywhere customers look.</p>
         ${checks(CLEANUP_ITEMS)}
+        <p class="your-part"><strong>Your part:</strong> about 10 minutes to give us access and enter a code or two. We do the rest.</p>
         <div class="cta-row">${bookBtn('Book a free call', 'btn btn-teal')}</div>
       </article>
       <article class="plan featured" id="monthly">
@@ -636,7 +638,7 @@ ${pageHero(items, 'Pricing', `Two prices.<br>No surprises.`, `A $${B.cleanup} on
     <h2>How it starts</h2>
     <ol>
       <li><strong>A free 15-minute call.</strong> We look at how you show up today.</li>
-      <li><strong>You say yes to the cleanup.</strong> You add us as a manager on your Google profile. No passwords needed.</li>
+      <li><strong>You say yes and give us access.</strong> It takes about 10 minutes on your phone: add us as a manager on Google, Bing and Apple Maps, and enter any code they send to prove you&rsquo;re the owner. You never share a password.</li>
       <li><strong>We fix it and show you.</strong> You get a plain-English list of what changed, then decide on the monthly plan.</li>
     </ol>
     <div class="cta-row">${bookBtn()} ${textLink()}</div>
@@ -689,7 +691,7 @@ ${pageHero(items, 'Google Business Profile', 'Show up when Putnam County searche
       'Service areas across Putnam County, or your shop address if customers come to you',
       'Real photos of your work and your team',
       'Apple Maps and Bing listings, so iPhone and Bing users find the same correct info',
-      'Your name, phone and website made to match on the main directories',
+      'Your name, phone and website made to match on the main free directories. If one needs you to claim it first, we&rsquo;ll tell you exactly what to tap.',
     ])}
 
     <h2>What changes for you</h2>
@@ -798,7 +800,7 @@ ${pageHero(items, 'AI search', 'Be part of the answer when customers ask AI.', '
       'Make your name, phone, website and service area match everywhere',
       'Spell out what you do and where you do it, in plain words, on your profile and website',
       'Answer the questions customers really ask, so AI tools have something clear to quote',
-      'Keep fresh, real reviews coming in',
+      'Help you keep real reviews coming in: we write the ask, you send it',
       'Look at what the big AI tools say about your kind of business in your town, and tell you in plain English',
     ])}
 
@@ -1179,7 +1181,7 @@ const llms = `# ${B.name}
 
 ## Pricing
 
-- One-time cleanup: $${B.cleanup}. Google Business Profile setup or cleanup, Apple Maps, Bing and Yelp listings, Facebook page details matched, matching name, phone and website on the main directories, a one-tap Google review link and a short ask the owner texts customers, help recovering a lost Google profile, and website wording fixes if the business has a site. One location.
+- One-time cleanup: $${B.cleanup}. Google Business Profile setup or cleanup, Apple Maps, Bing and Yelp listings, Facebook page details matched, matching name, phone and website on the main directories, a one-tap Google review link and a short ask the owner texts customers, help recovering a lost Google profile, and website wording fixes if the business has a site. One location. The owner spends about 10 minutes giving PLG access (adding PLG as a manager or user and entering any ownership code Google, Bing, Apple or Yelp sends); PLG does the rest.
 - Keep It Fresh monthly plan: $${B.monthly} a month, month to month, stop with 30 days' written notice. A Google post every week, job photos added, every review answered, holiday hours handled and a plain-English monthly report. Founding 6: the first 6 monthly clients keep $${B.monthly} a month for as long as they stay.
 - Add-on, review kit: $${B.reviewKit} one time. A QR code to the business's Google review page, a printable review card and counter sign, three short review-ask messages in the owner's voice, and a one-page sheet on when to ask. Printing billed at cost. Real reviews only.
 - Add-on, extra website page: $${B.extraPage} per page. One new service or town page on the client's existing website, with the wording, job photos, search title and description, menu link and phone check included.
