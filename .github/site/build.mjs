@@ -29,7 +29,7 @@ const B = {
   cleanup: 299,
   monthly: 200,
   // Kyle's call (Dec 3): the monthly plan went from $175 to $200 when Facebook and Instagram
-  // posting was added. The Founding 6 lines still name $175 until Kyle decides how they should read.
+  // posting was added. Kyle's call (Dec 4): Founding 6 keep $175 for the full plan, social included.
   founding: 175,
   reviewKit: 79,
   extraPage: 125,
@@ -320,7 +320,7 @@ const MONTHLY_ITEMS = [
   'A short, plain-English report each month: what we did and what changed',
 ];
 const TERMS_LINE = 'Month to month. Stop anytime with 30 days&rsquo; written notice.';
-const FOUNDING = `<strong>Founding 6:</strong> our first 6 monthly clients keep $${B.founding} a month for as long as they stay.`;
+const FOUNDING = `<strong>Founding 6:</strong> our first 6 monthly clients get the full plan, Facebook and Instagram included, for $${B.founding} a month for as long as they stay.`;
 const MONTHLY_YOUR_PART = '<strong>Your part:</strong> text us your job photos, and add us once to your Facebook page and Instagram. Your accounts stay in your name.';
 // Market range: StartCosts Florida social media management guide (checked Dec 3, 2026). Ranges only, no competitor named.
 const MARKET_LINE = `Florida pricing guides put social media managers at about $300 to $2,000 a month. We&rsquo;re a small-town helper, so we added Facebook and Instagram posting to this plan for just $${B.monthly - B.founding} more a month.`;
@@ -339,7 +339,7 @@ const PRICE_FAQ = [
   { q: 'How much does Putnam Lead Group cost?', a: `Two simple prices. The one-time cleanup is $${B.cleanup}. The optional monthly plan is $${B.monthly} a month. You&rsquo;ll know the price before any work starts.` },
   ...(B.payAfter ? [{ q: 'When do I pay for the cleanup?', a: `After it&rsquo;s done. We do the work, send you the plain-English list of what we fixed, and then you pay the $${B.cleanup}. You never pay for work that didn&rsquo;t happen.` }] : []),
   { q: 'Is there a contract?', a: 'No long contract. The monthly plan is month to month. To stop, give us 30 days&rsquo; written notice, by email or text.' },
-  { q: 'What is the Founding 6?', a: `Our first 6 monthly clients keep the $${B.founding} a month price for as long as they stay on the plan, even if the price goes up later.` },
+  { q: 'What is the Founding 6?', a: `Our first 6 monthly clients get the full Keep It Fresh plan, Facebook and Instagram posting included, for $${B.founding} a month instead of $${B.monthly}. They keep that price for as long as they stay on the plan, even if the price goes up later.` },
   { q: 'What&rsquo;s included in the $299 cleanup?', a: 'We set up or clean up your Google Business Profile, create or fix your Apple Maps, Bing and Yelp listings, match your Facebook page details, make your name, phone and website match across the main directories, set up a one-tap Google review link with a short ask you can text customers, and tidy your website wording if you have one. Google, Bing, Apple and Yelp only let the owner prove a business is theirs, so you&rsquo;ll enter a code or approve a sign-in once. After that, we do the work. You get a plain-English list of what we fixed.' },
   { q: `What does the $${B.monthly} a month plan do?`, a: 'The Keep It Fresh plan keeps your business active online after the cleanup: a new Google post every week, 2 posts a week on your Facebook page and Instagram made from your own job photos, the job photos you text us added to your Google profile, every review answered, holiday hours set, your listings checked so your name, phone and hours match everywhere, and a short plain-English report each month.' },
   { q: 'What&rsquo;s not included?', a: 'Building a brand-new website, paid ads, paid tools or directory upgrades, and any promise of rankings or a number of leads. If you ever need one of those, we&rsquo;ll quote it first.' },
@@ -1404,7 +1404,7 @@ ${pageHero(items, 'Terms', 'Terms of use, plainly.', 'By using this website, you
     <h2>Prices</h2>
     <p>Prices on this site are for one business location in Putnam County, Florida. Before any work starts, we confirm in writing what&rsquo;s included and what it costs. Prices on the site may change, but the price we agree on is the price you pay.</p>
     <h2>The monthly plan</h2>
-    <p>The Keep It Fresh plan is month to month. To stop it, send us written notice by email or text, and the plan ends 30 days later. Founding 6 clients keep their $${B.founding} a month price for as long as they stay on the plan without a break.</p>
+    <p>The Keep It Fresh plan is month to month. To stop it, send us written notice by email or text, and the plan ends 30 days later. Founding 6 clients get the full plan, Facebook and Instagram posting included, for $${B.founding} a month, and keep that price for as long as they stay on the plan without a break.</p>
     <h2>No guarantees on results</h2>
     <p>Google, Apple, Bing and AI tools decide what they show. We don&rsquo;t promise rankings, review counts, AI recommendations or a number of leads, and you should be careful with anyone who does.</p>
     <h2>Your accounts</h2>
@@ -1520,7 +1520,7 @@ Putnam Lead Group is named for Putnam County, Florida. It is a small local busin
 ## Pricing
 
 - One-time cleanup: $${B.cleanup}. Google Business Profile setup or cleanup, Apple Maps, Bing and Yelp listings, Facebook page details matched, matching name, phone and website on the main directories, a one-tap Google review link and a short ask the owner texts customers, help recovering a lost Google profile, and website wording fixes if the business has a site. One location. The owner spends about 10 minutes giving PLG access (adding PLG as a manager or user and entering any ownership code Google, Bing, Apple or Yelp sends); PLG does the rest.
-${B.payAfter ? '- When the cleanup is paid: after the work is done and the owner has seen the list of what was fixed.\n' : ''}- Keep It Fresh monthly plan: $${B.monthly} a month, month to month, stop with 30 days' written notice. A Google post every week, 2 posts a week on the business's Facebook page and Instagram made from its own job photos, job photos added to the Google profile, every review answered, holiday hours handled, listings checked so name, phone and hours match on Google, Apple Maps, Bing and Facebook, and a plain-English monthly report. The owner texts job photos and adds PLG once to their Facebook page and Instagram; accounts stay in the owner's name. Founding 6: the first 6 monthly clients keep $${B.founding} a month for as long as they stay.
+${B.payAfter ? '- When the cleanup is paid: after the work is done and the owner has seen the list of what was fixed.\n' : ''}- Keep It Fresh monthly plan: $${B.monthly} a month, month to month, stop with 30 days' written notice. A Google post every week, 2 posts a week on the business's Facebook page and Instagram made from its own job photos, job photos added to the Google profile, every review answered, holiday hours handled, listings checked so name, phone and hours match on Google, Apple Maps, Bing and Facebook, and a plain-English monthly report. The owner texts job photos and adds PLG once to their Facebook page and Instagram; accounts stay in the owner's name. Founding 6: the first 6 monthly clients get the full plan, Facebook and Instagram included, for $${B.founding} a month for as long as they stay.
 - Add-on, review kit: $${B.reviewKit} one time. A QR code to the business's Google review page, a printable review card and counter sign, three short review-ask messages in the owner's voice, and a one-page sheet on when to ask. Printing billed at cost. Real reviews only.
 - Add-on, extra website page: $${B.extraPage} per page. One new service or town page on the client's existing website, with the wording, job photos, search title and description, menu link and phone check included.
 - No setup fees. The cleanup is a one-time price, not a monthly charge.
