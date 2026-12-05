@@ -147,7 +147,7 @@ for (const [p, f] of pages) {
   }
   if (/\$\d/.test(lower)) {
     // Our prices, the Founding 6 price, the $25 social posting difference, and the Florida market range on the pricing page.
-    for (const m of lower.matchAll(/\$(\d[\d,]*)/g)) if (!['299', '200', '175', '79', '125', '25', '300', '2,000'].includes(m[1])) fail(rel, `unexpected price $${m[1]}`);
+    for (const m of lower.matchAll(/\$(\d+(?:,\d{3})*)/g)) if (!['299', '200', '175', '79', '125', '25', '300', '2,000'].includes(m[1])) fail(rel, `unexpected price $${m[1]}`);
   }
 
   // Security: no outside code, no inline event handlers, no forms posting anywhere
