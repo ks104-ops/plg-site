@@ -57,7 +57,7 @@ const textLink = (label = 'or text me your business name', cls = 'link-arrow') =
 // ---- Structured data -------------------------------------------------------
 const ID = { biz: `${SITE}/#business`, site: `${SITE}/#website`, kyle: `${SITE}/#kyle`, cleanup: `${SITE}/pricing/#cleanup`, monthly: `${SITE}/pricing/#monthly` };
 const offers = [
-  { '@type': 'Offer', '@id': ID.cleanup, name: 'One-time cleanup', description: 'Google Business Profile, Apple Maps, Bing, Yelp and directory cleanup, a one-tap Google review link, and website wording fixes, for one location.', price: String(B.cleanup), priceCurrency: 'USD', url: `${SITE}/pricing/`, seller: { '@id': ID.biz }, areaServed: { '@type': 'AdministrativeArea', name: 'Putnam County, Florida' } },
+  { '@type': 'Offer', '@id': ID.cleanup, name: 'Local listing cleanup', description: 'Google Business Profile, Apple Maps, Bing, Yelp and directory cleanup, a one-tap Google review link, and website wording fixes, for one location.', price: String(B.cleanup), priceCurrency: 'USD', url: `${SITE}/pricing/`, seller: { '@id': ID.biz }, areaServed: { '@type': 'AdministrativeArea', name: 'Putnam County, Florida' } },
   { '@type': 'Offer', '@id': ID.monthly, name: 'Keep It Fresh monthly plan', description: 'A Google post every week, 2 Facebook and Instagram posts a week made from the client\'s own job photos, job photos added to the Google profile, every review answered, holiday hours handled, listings checked so name, phone and hours match, and a plain monthly report. Month to month, stop with 30 days written notice.', price: String(B.monthly), priceCurrency: 'USD', priceSpecification: { '@type': 'UnitPriceSpecification', price: String(B.monthly), priceCurrency: 'USD', unitCode: 'MON', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' } }, url: `${SITE}/pricing/`, seller: { '@id': ID.biz }, areaServed: { '@type': 'AdministrativeArea', name: 'Putnam County, Florida' } },
   { '@type': 'Offer', name: 'Review kit add-on', description: 'A QR code that opens your Google review page, a printable review card and counter sign in your colors, three short review-ask messages in your voice, and a one-page sheet on when to ask. Printing billed at cost.', price: String(B.reviewKit), priceCurrency: 'USD', url: `${SITE}/pricing/#add-ons`, seller: { '@id': ID.biz }, areaServed: { '@type': 'AdministrativeArea', name: 'Putnam County, Florida' } },
   { '@type': 'Offer', name: 'Extra website page add-on', description: 'One new service or town page on the website you already have: wording written for you, your job photos, a Google search title and description, added to the menu and checked on a phone.', price: String(B.extraPage), priceCurrency: 'USD', url: `${SITE}/pricing/#add-ons`, seller: { '@id': ID.biz }, areaServed: { '@type': 'AdministrativeArea', name: 'Putnam County, Florida' } },
@@ -236,7 +236,7 @@ function footer(p) {
     <div>
       <h3>Services</h3>
       <ul>
-        <li><a href="/services/google-business-profile/">Google Business Profile cleanup</a></li>
+        <li><a href="/services/google-business-profile/">Google Business Profile help</a></li>
         <li><a href="/services/reviews/">Review replies and requests</a></li>
         <li><a href="/services/ai-search/">AI search visibility</a></li>
         <li><a href="/#see-it">Follow-up that runs itself</a></li>
@@ -333,14 +333,16 @@ const MORE_WORK_FAQ = [
   { q: 'How long until I see more calls from Google?', a: 'Fixes to your profile usually show within days once Google accepts them. More calls take longer and depend on your reviews, how far people are from you and who else is nearby. Judge it over two to three months. Your Google profile shows calls, direction requests and website clicks, so you can see for yourself.' },
   { q: 'Can I do all of this myself?', a: 'Yes. Everything in our free guides costs nothing to do yourself. Owners hire us when they would rather spend the hours on the job.' },
 ];
+// Kyle's call (Dec 5): the $299 offer is called the Local listing cleanup, with a plain line that no one can promise a top spot.
+const CLEANUP_PROMISE = 'We fix your Google profile and your listings on Apple Maps, Bing and Yelp so customers find the right info everywhere. It helps you show up, but no one can promise a top spot.';
 const PAY_LINE = B.payAfter ? 'You pay for the cleanup after it&rsquo;s done and you&rsquo;ve seen the list of what we fixed.' : '';
 
 const PRICE_FAQ = [
-  { q: 'How much does Putnam Lead Group cost?', a: `Two simple prices. The one-time cleanup is $${B.cleanup}. The optional monthly plan is $${B.monthly} a month. You&rsquo;ll know the price before any work starts.` },
+  { q: 'How much does Putnam Lead Group cost?', a: `Two simple prices. The local listing cleanup is $${B.cleanup}, one time. The optional monthly plan is $${B.monthly} a month. You&rsquo;ll know the price before any work starts.` },
   ...(B.payAfter ? [{ q: 'When do I pay for the cleanup?', a: `After it&rsquo;s done. We do the work, send you the plain-English list of what we fixed, and then you pay the $${B.cleanup}. You never pay for work that didn&rsquo;t happen.` }] : []),
   { q: 'Is there a contract?', a: 'No long contract. The monthly plan is month to month. To stop, give us 30 days&rsquo; written notice, by email or text.' },
   { q: 'What is the Founding 6?', a: `Our first 6 monthly clients get the full Keep It Fresh plan, Facebook and Instagram posting included, for $${B.founding} a month instead of $${B.monthly}. They keep that price for as long as they stay on the plan, even if the price goes up later.` },
-  { q: 'What&rsquo;s included in the $299 cleanup?', a: 'We set up or clean up your Google Business Profile, create or fix your Apple Maps, Bing and Yelp listings, match your Facebook page details, make your name, phone and website match across the main directories, set up a one-tap Google review link with a short ask you can text customers, and tidy your website wording if you have one. Google, Bing, Apple and Yelp only let the owner prove a business is theirs, so you&rsquo;ll enter a code or approve a sign-in once. After that, we do the work. You get a plain-English list of what we fixed.' },
+  { q: `What&rsquo;s included in the $${B.cleanup} local listing cleanup?`, a: 'We set up or clean up your Google Business Profile, create or fix your Apple Maps, Bing and Yelp listings, match your Facebook page details, make your name, phone and website match across the main directories, set up a one-tap Google review link with a short ask you can text customers, and tidy your website wording if you have one. Google, Bing, Apple and Yelp only let the owner prove a business is theirs, so you&rsquo;ll enter a code or approve a sign-in once. After that, we do the work. You get a plain-English list of what we fixed. It helps you show up, but no one can promise a top spot.' },
   { q: `What does the $${B.monthly} a month plan do?`, a: 'The Keep It Fresh plan keeps your business active online after the cleanup: a new Google post every week, 2 posts a week on your Facebook page and Instagram made from your own job photos, the job photos you text us added to your Google profile, every review answered, holiday hours set, your listings checked so your name, phone and hours match everywhere, and a short plain-English report each month.' },
   { q: 'What&rsquo;s not included?', a: 'Building a brand-new website, paid ads, paid tools or directory upgrades, and any promise of rankings or a number of leads. If you ever need one of those, we&rsquo;ll quote it first.' },
   { q: 'Do I keep my accounts?', a: 'Yes. Your Google profile, listings, website and social accounts stay in your name. We work as a manager you can remove at any time.' },
@@ -369,7 +371,7 @@ const pages = [];
     path: '/', file: 'index.html', priority: '1.0', updated: '2026-12-01',
     title: 'Palatka & Putnam County Local Marketing | Putnam Lead Group',
     ogTitle: 'Putnam Lead Group | Get found, get trusted, get the job',
-    description: `Veteran-owned local marketing in Palatka and Putnam County, FL: a $${B.cleanup} Google profile cleanup, real reviews, AI search and a $${B.monthly}/month plan.`,
+    description: `Veteran-owned local marketing in Palatka and Putnam County, FL: a $${B.cleanup} local listing cleanup, real reviews, AI search and a $${B.monthly}/month plan.`,
     preload: '<link rel="preload" as="image" href="/assets/reels/missed-call.webp" fetchpriority="high">\n',
   };
   p.schema = [business, website, kyle, webPage(p, { primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}/assets/brand/PLG-open-graph-1200x630.jpg` } }), faqLd(faqs)];
@@ -420,7 +422,7 @@ const pages = [];
         <h3>Show up when locals search.</h3>
         <p>We set up or clean up your Google Business Profile, plus Apple Maps and Bing: correct hours, services, photos and service areas, so the right people find you and see a business that&rsquo;s open and active.</p>
         <p class="change"><b>What changes:</b> people searching &ldquo;near me&rdquo; find a complete, open-for-business profile, and calling you is one tap away.</p>
-        <a class="link-arrow" href="/services/google-business-profile/">Google profile cleanup</a>
+        <a class="link-arrow" href="/services/google-business-profile/">Google profile help</a>
       </article>
 
       <article class="tile tile-lg tile-dark reveal">
@@ -541,13 +543,13 @@ ${[
   <div class="wrap">
     <p class="eyebrow light reveal">Pricing</p>
     <h2 id="pricing-h" class="reveal">Two prices.<br><span class="teal">No surprises.</span></h2>
-    <p class="sub light reveal">Start with a one-time cleanup. Keep it fresh with the monthly plan if you want to. You&rsquo;ll know the price before any work starts.</p>
+    <p class="sub light reveal">Start with a one-time local listing cleanup. Keep it fresh with the monthly plan if you want to. You&rsquo;ll know the price before any work starts.</p>
     <div class="plans">
       <article class="plan reveal">
         <p class="tag">Start here</p>
-        <h3>One-time cleanup</h3>
+        <h3>Local listing cleanup</h3>
         <p class="price">$${B.cleanup}<small>one time</small></p>
-        <p>Get your business showing up right everywhere customers look.</p>
+        <p>${CLEANUP_PROMISE}</p>
         ${checks(CLEANUP_ITEMS.slice(0, 4))}
         <p class="your-part"><strong>Your part:</strong> about 10 minutes to give us access and enter a code or two. We do the rest.</p>
         <div class="cta-row">${bookBtn('Book a free call', 'btn btn-teal')}</div>
@@ -603,14 +605,14 @@ ${[
 {
   const items = [['/', 'Home'], ['/pricing/', 'Pricing']];
   const p = {
-    path: '/pricing/', file: 'pricing/index.html', priority: '0.9', updated: '2026-12-01',
-    title: `Pricing: $${B.cleanup} Cleanup, $${B.monthly}/Month Plan | Putnam Lead Group`,
-    description: `A $${B.cleanup} one-time Google, Apple Maps and Bing cleanup, plus an optional $${B.monthly} a month plan for Putnam County businesses. Month to month.`,
+    path: '/pricing/', file: 'pricing/index.html', priority: '0.9', updated: '2026-12-05',
+    title: `$${B.cleanup} Listing Cleanup, $${B.monthly}/Month Plan | Putnam Lead Group`,
+    description: `A $${B.cleanup} one-time local listing cleanup for Google, Apple Maps, Bing and Yelp, plus an optional $${B.monthly} a month plan for Putnam County businesses. Month to month.`,
   };
   p.schema = [business, webPage(p), crumbLd(items), faqLd(PRICE_FAQ)];
   p.body = `
 <main id="main">
-${pageHero(items, 'Pricing', `Two prices.<br>No surprises.`, `A $${B.cleanup} one-time cleanup gets you showing up right. An optional $${B.monthly} a month plan keeps you fresh. You&rsquo;ll know the price before any work starts.`)}
+${pageHero(items, 'Pricing', `Two prices.<br>No surprises.`, `A $${B.cleanup} one-time local listing cleanup gets you showing up right. An optional $${B.monthly} a month plan keeps you fresh. You&rsquo;ll know the price before any work starts.`)}
 
 <section class="pricing" aria-labelledby="plans-h">
   <div class="wrap">
@@ -618,9 +620,9 @@ ${pageHero(items, 'Pricing', `Two prices.<br>No surprises.`, `A $${B.cleanup} on
     <div class="plans">
       <article class="plan" id="cleanup">
         <p class="tag">Start here</p>
-        <h3>One-time cleanup</h3>
+        <h3>Local listing cleanup</h3>
         <p class="price">$${B.cleanup}<small>one time</small></p>
-        <p>For one location. Get your business showing up right everywhere customers look.</p>
+        <p>For one location. ${CLEANUP_PROMISE}</p>
         ${checks(CLEANUP_ITEMS)}
         <p class="your-part"><strong>Your part:</strong> about 10 minutes to give us access and enter a code or two. We do the rest.${PAY_LINE ? ' ' + PAY_LINE : ''}</p>
         <div class="cta-row">${bookBtn('Book a free call', 'btn btn-teal')}</div>
@@ -699,9 +701,9 @@ ${pageHero(items, 'Pricing', `Two prices.<br>No surprises.`, `A $${B.cleanup} on
   const p = {
     path: '/services/google-business-profile/', file: 'services/google-business-profile/index.html', priority: '0.9',
     title: 'Google Business Profile Help in Palatka, FL | Putnam Lead Group',
-    description: `Google Business Profile setup, cleanup and recovery for Palatka and Putnam County businesses, plus Apple Maps and Bing. Part of the $${B.cleanup} one-time cleanup.`,
+    description: `Google Business Profile setup, cleanup and recovery for Palatka and Putnam County businesses, plus Apple Maps and Bing. Part of the $${B.cleanup} local listing cleanup.`,
   };
-  p.schema = [business, webPage(p), crumbLd(items), service('Google Business Profile cleanup', 'Google Business Profile management', 'Setup, cleanup and recovery of Google Business Profiles, plus Apple Maps and Bing listings, for local service businesses in Putnam County, Florida.', p.path, [ID.cleanup, ID.monthly]), faqLd(faqs)];
+  p.schema = [business, webPage(p), crumbLd(items), service('Google Business Profile help', 'Google Business Profile management', 'Setup, cleanup and recovery of Google Business Profiles, plus Apple Maps and Bing listings, for local service businesses in Putnam County, Florida.', p.path, [ID.cleanup, ID.monthly]), faqLd(faqs)];
   p.body = `
 <main id="main">
 ${pageHero(items, 'Google Business Profile', 'Show up when Putnam County searches for you.', 'When someone in Palatka searches &ldquo;lawn care near me&rdquo; or your business name, your Google profile is the first thing they see. We set it up or clean it up so it&rsquo;s right, complete and looks open for business.')}
@@ -728,7 +730,7 @@ ${pageHero(items, 'Google Business Profile', 'Show up when Putnam County searche
       <li>Calling, texting or getting directions to you is one tap.</li>
       <li>Google, Apple, Bing and AI tools all see the same correct information about you.</li>
     </ul>
-    <p class="note">The Google profile cleanup is part of the <a href="/pricing/#cleanup">$${B.cleanup} one-time cleanup</a>. The <a href="/pricing/#monthly">$${B.monthly} a month plan</a> keeps it fresh with new Google, Facebook and Instagram posts, photos and review replies.</p>
+    <p class="note">Fixing your Google profile is part of the <a href="/pricing/#cleanup">$${B.cleanup} local listing cleanup</a>. The <a href="/pricing/#monthly">$${B.monthly} a month plan</a> keeps it fresh with new Google, Facebook and Instagram posts, photos and review replies.</p>
     <div class="cta-row">${bookBtn()} ${textLink()}</div>
   </div>
 </section>
@@ -753,7 +755,7 @@ ${pageHero(items, 'Google Business Profile', 'Show up when Putnam County searche
     { q: 'Can I give a discount for a review?', a: 'No. Offering anything in exchange for a review breaks Google&rsquo;s rules. We make asking easy and polite instead.' },
     { q: 'Who sends the review request?', a: 'You do, from your own phone or email, to customers you&rsquo;ve finished a job for. We write the short ask and set up the one-tap link. We never text your customers for you.' },
     { q: 'How do you handle a bad review?', a: 'With a calm, professional reply that thanks them, never argues, and offers to make it right offline. Future customers read how you respond as much as the review itself.' },
-    { q: 'Is this included in the price?', a: `The review link and the ask come with the $${B.cleanup} cleanup. Replies to every review are part of the $${B.monthly} a month plan.` },
+    { q: 'Is this included in the price?', a: `The review link and the ask come with the $${B.cleanup} local listing cleanup. Replies to every review are part of the $${B.monthly} a month plan.` },
   ];
   const p = {
     path: '/services/reviews/', file: 'services/reviews/index.html', priority: '0.8',
@@ -781,7 +783,7 @@ ${pageHero(items, 'Reviews', 'Turn customers into real reviews.', 'Strangers tru
       'We ask every customer the same way, happy or not',
       'We never write, buy or fake a review',
     ])}
-    <p class="note">The review link and the ask come with the <a href="/pricing/#cleanup">$${B.cleanup} cleanup</a>. Replies to every review are part of the <a href="/pricing/#monthly">$${B.monthly} a month plan</a>.</p>
+    <p class="note">The review link and the ask come with the <a href="/pricing/#cleanup">$${B.cleanup} local listing cleanup</a>. Replies to every review are part of the <a href="/pricing/#monthly">$${B.monthly} a month plan</a>.</p>
     <div class="cta-row">${bookBtn()} ${textLink()}</div>
   </div>
 </section>
@@ -835,7 +837,7 @@ ${pageHero(items, 'AI search', 'Be part of the answer when customers ask AI.', '
     <h2>What changes for you</h2>
     <p>You&rsquo;re in the running where your next customer is already looking, with the same correct information on Google, Apple Maps, Bing and in AI answers.</p>
     <p>Want to see where you stand first? Try the free <a href="/guides/ai-search-test/">2-minute AI search test</a>.</p>
-    <p class="note">This work is built into the <a href="/pricing/#cleanup">$${B.cleanup} cleanup</a> and kept current by the <a href="/pricing/#monthly">$${B.monthly} a month plan</a>.</p>
+    <p class="note">This work is built into the <a href="/pricing/#cleanup">$${B.cleanup} local listing cleanup</a> and kept current by the <a href="/pricing/#monthly">$${B.monthly} a month plan</a>.</p>
     <div class="cta-row">${bookBtn()} ${textLink()}</div>
   </div>
 </section>
@@ -1245,7 +1247,7 @@ const GUIDES = [
   const faqs = [
     ...MORE_WORK_FAQ,
     { q: 'Is $299 worth it for a small business like mine?', a: `Only you can answer that, so here&rsquo;s an easy way to think about it: what is one new regular customer worth to you over a year? Compare that to $${B.cleanup}. We can&rsquo;t promise new customers, and if we don&rsquo;t think the cleanup is worth it for your business, we&rsquo;ll tell you on the free call.` },
-    { q: 'How are you different from other marketing companies?', a: `Things you can check before you call: our prices are posted, the cleanup is $${B.cleanup} one time with no setup fee${B.payAfter ? ', you pay for it after it&rsquo;s done' : ''}, the monthly plan has no long contract, and you deal with ${B.founder}, who lives here. Some agencies that advertise in Palatka are based in other cities and only quote after a sales call.` },
+    { q: 'How are you different from other marketing companies?', a: `Things you can check before you call: our prices are posted, the local listing cleanup is $${B.cleanup} one time with no setup fee${B.payAfter ? ', you pay for it after it&rsquo;s done' : ''}, the monthly plan has no long contract, and you deal with ${B.founder}, who lives here. Some agencies that advertise in Palatka are based in other cities and only quote after a sales call.` },
   ];
   const p = {
     path: '/get-more-work/', file: 'get-more-work/index.html', priority: '0.9', updated: GUIDE_UPDATED, ogType: 'article',
@@ -1277,7 +1279,7 @@ ${GUIDES.map((g) => `      <li><a href="/get-more-work/${g.slug}/"><strong>${g.n
     <p>Don&rsquo;t see your trade? The short answer above works for almost any local business. Or text me your business name and I&rsquo;ll tell you the three things I&rsquo;d fix first, free.</p>
 
     <h2>Do it yourself, or have us do it</h2>
-    <p>Everything above is free to do yourself, and our guides show you how. If you&rsquo;d rather spend the time on the job, our <a href="/pricing/#cleanup">$${B.cleanup} one-time cleanup</a> does the setup and the <a href="/pricing/#monthly">$${B.monthly} a month plan</a> keeps it fresh. ${B.payAfter ? 'You pay for the cleanup after it&rsquo;s done and you&rsquo;ve seen the list of what we fixed.' : ''}</p>
+    <p>Everything above is free to do yourself, and our guides show you how. If you&rsquo;d rather spend the time on the job, our <a href="/pricing/#cleanup">$${B.cleanup} local listing cleanup</a> does the setup and the <a href="/pricing/#monthly">$${B.monthly} a month plan</a> keeps it fresh. ${B.payAfter ? 'You pay for the cleanup after it&rsquo;s done and you&rsquo;ve seen the list of what we fixed.' : ''}</p>
     <div class="cta-row"><a class="btn" href="${attr(SMS)}">Text ${B.phoneTxt}</a> ${bookBtn('or book a free 15-min call', 'link-arrow')}</div>
     <p class="updated">By ${B.founder} &middot; Updated December 1, 2026</p>
   </div>
@@ -1329,7 +1331,7 @@ ${g.different.map((s) => `      <li>${s}</li>`).join('\n')}
 
     <h2>Want a second set of eyes?</h2>
     <p>Text me your business name. I&rsquo;ll look you up the way a new customer would, on Google, Apple Maps and in AI search, and text back the three things I&rsquo;d fix first. Free, whether or not you ever hire us.</p>
-    <p>If you&rsquo;d rather hand it off, the <a href="/pricing/#cleanup">$${B.cleanup} one-time cleanup</a> does the setup above for you${B.payAfter ? ', and you pay after it&rsquo;s done' : ''}. No promise of rankings, just the work done right.</p>
+    <p>If you&rsquo;d rather hand it off, the <a href="/pricing/#cleanup">$${B.cleanup} local listing cleanup</a> does the setup above for you${B.payAfter ? ', and you pay after it&rsquo;s done' : ''}. No promise of rankings, just the work done right.</p>
     <div class="cta-row"><a class="btn" href="${attr(SMS)}">Text ${B.phoneTxt}</a> <a class="link-arrow" href="/get-more-work/">All guides</a></div>
     <p class="updated">By ${B.founder} &middot; Updated December 1, 2026</p>
   </div>
@@ -1519,7 +1521,7 @@ Putnam Lead Group is named for Putnam County, Florida. It is a small local busin
 
 ## Pricing
 
-- One-time cleanup: $${B.cleanup}. Google Business Profile setup or cleanup, Apple Maps, Bing and Yelp listings, Facebook page details matched, matching name, phone and website on the main directories, a one-tap Google review link and a short ask the owner texts customers, help recovering a lost Google profile, and website wording fixes if the business has a site. One location. The owner spends about 10 minutes giving PLG access (adding PLG as a manager or user and entering any ownership code Google, Bing, Apple or Yelp sends); PLG does the rest.
+- Local listing cleanup: $${B.cleanup}, one time. Google Business Profile setup or cleanup, Apple Maps, Bing and Yelp listings, Facebook page details matched, matching name, phone and website on the main directories, a one-tap Google review link and a short ask the owner texts customers, help recovering a lost Google profile, and website wording fixes if the business has a site. One location. The owner spends about 10 minutes giving PLG access (adding PLG as a manager or user and entering any ownership code Google, Bing, Apple or Yelp sends); PLG does the rest.
 ${B.payAfter ? '- When the cleanup is paid: after the work is done and the owner has seen the list of what was fixed.\n' : ''}- Keep It Fresh monthly plan: $${B.monthly} a month, month to month, stop with 30 days' written notice. A Google post every week, 2 posts a week on the business's Facebook page and Instagram made from its own job photos, job photos added to the Google profile, every review answered, holiday hours handled, listings checked so name, phone and hours match on Google, Apple Maps, Bing and Facebook, and a plain-English monthly report. The owner texts job photos and adds PLG once to their Facebook page and Instagram; accounts stay in the owner's name. Founding 6: the first 6 monthly clients get the full plan, Facebook and Instagram included, for $${B.founding} a month for as long as they stay.
 - Add-on, review kit: $${B.reviewKit} one time. A QR code to the business's Google review page, a printable review card and counter sign, three short review-ask messages in the owner's voice, and a one-page sheet on when to ask. Printing billed at cost. Real reviews only.
 - Add-on, extra website page: $${B.extraPage} per page. One new service or town page on the client's existing website, with the wording, job photos, search title and description, menu link and phone check included.
@@ -1545,7 +1547,7 @@ ${GUIDES.map((g) => `- [${g.name}](${SITE}/get-more-work/${g.slug}/): ${strip(g.
 ## Pages
 
 - [Home](${SITE}/): services overview, demos, pricing and FAQ
-- [Pricing](${SITE}/pricing/): the $${B.cleanup} cleanup and $${B.monthly}/month plan in detail
+- [Pricing](${SITE}/pricing/): the $${B.cleanup} local listing cleanup and $${B.monthly}/month plan in detail
 - [Google Business Profile](${SITE}/services/google-business-profile/): setup, cleanup and recovery
 - [Reviews](${SITE}/services/reviews/): review replies and review requests
 - [AI search](${SITE}/services/ai-search/): visibility in ChatGPT, Gemini, Perplexity and Google AI Overviews
