@@ -18,6 +18,8 @@ const warn = (f, m) => warns.push(`${f}: ${m}`);
 function walk(dir, out = []) {
   for (const n of readdirSync(dir)) {
     if (n.startsWith('.') || n === 'node_modules') continue;
+    // Client design previews: noindex, not in the sitemap, removed when each site launches.
+    if (dir === ROOT && n === 'preview') continue;
     const p = join(dir, n);
     if (statSync(p).isDirectory()) walk(p, out);
     else if (n.endsWith('.html')) out.push(p);

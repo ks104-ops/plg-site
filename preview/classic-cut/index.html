@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Classic Cut Solutions</title>
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow, noarchive">
+<style>
+:root,:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#17210f;font:400 17px/1.55 Archivo,Arial,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:10px;z-index:9}
+.pv{background:#17210f;color:#fff;font-size:14px;line-height:1.4;text-align:center;padding:7px 16px}
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #d9e4cf}
+.bar{max-width:1260px;margin:auto;padding:8px 16px;display:flex;align-items:center;gap:8px}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto;color:#17210f;text-decoration:none;font-weight:750;font-stretch:88%;font-size:17px;line-height:1.1;white-space:nowrap}
+.logo img{flex:none;width:54px;height:auto;display:block}
+.bar a:focus-visible,.bar button:focus-visible,footer a:focus-visible,form :focus-visible{outline:3px solid #17210f;outline-offset:2px;box-shadow:0 0 0 2px #fff}
+footer a:focus-visible{outline-color:#fff;box-shadow:none}
+.call,.menu{min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;font:700 16px/1 Archivo,Arial,sans-serif;padding:0 11px;white-space:nowrap;text-decoration:none;cursor:pointer}
+.call{background:#2f7d12;color:#fff}.menu{background:#fff;border:2px solid #17210f;color:#17210f}
+nav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid #d9e4cf;padding:6px 20px 16px;display:none}
+nav.open{display:block}
+nav a{display:flex;align-items:center;min-height:50px;color:#17210f;text-decoration:none;font-weight:600;font-size:18px;border-bottom:1px solid #e6eedf}
+nav a[aria-current]{color:#25660d;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
+.num{display:none}
+footer{background:#17210f;color:#d5e3ca;padding:48px 20px}
+footer .g{max-width:1180px;margin:auto;display:grid;gap:26px}
+footer b{display:block;color:#fff;font-size:18px;margin-bottom:4px}
+footer p{margin:0}footer a{color:#fff;display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+footer .links a{margin-right:18px}
+.ccs form label{display:block;font-weight:600;margin-top:18px}
+.ccs form input:not([type=checkbox]),.ccs form select,.ccs form textarea{display:block;width:100%;min-height:50px;margin-top:6px;padding:11px 12px;border:1px solid #71806a;border-radius:6px;background:#fff;color:#17210f;font:400 17px/1.4 Archivo,Arial,sans-serif}
+.ccs fieldset{border:0;margin:22px 0 0;padding:0}.ccs legend{font-weight:600;padding:0}
+.ccs form .chk label{display:flex;align-items:center;gap:12px;min-height:46px;margin:0;font-weight:400}
+.chk input{width:22px;height:22px;accent-color:#2f7d12;flex:none}
+.ccs .note{margin:0;padding:12px 14px;background:#f3f7ee;font-size:16px;max-width:none}
+.ccs form .btn{margin-top:20px;width:100%}
+.ccs #msg:not(:empty){padding:14px;background:#17210f;color:#fff;font-weight:600}
+.bid{display:grid;gap:36px}.ccs #v-request-a-bid section+section,#v-request-a-bid .phead+section{padding-top:0}
+@media(min-width:620px){.f2{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.ccs form .btn{width:auto}}
+@media(min-width:960px){
+.menu{display:none}.call{padding:0 18px}.bar{padding:10px 40px;gap:26px}.logo{font-size:20px}.logo img{width:70px}
+nav,nav.open{position:static;display:flex;gap:26px;padding:0;border:0}nav a{border:0;font-size:16px;min-height:44px}
+.num{display:inline-flex;align-items:center;min-height:44px;color:#25660d;font-weight:700;white-space:nowrap;text-decoration:none}
+nav .nb{display:none}
+.bid{grid-template-columns:1.6fr 1fr;gap:56px;align-items:start}
+footer{padding:56px 40px}footer .g{grid-template-columns:1.3fr 1fr 1.2fr}footer .links,footer .end{grid-column:1/-1}}
+@media(prefers-reduced-motion:no-preference){.btn{transition:background-color .15s}}
+.ccs{container-type:inline-size;background:#fff;color:#17210f;font:400 17px/1.55 Archivo,Arial,sans-serif;text-align:left}
+.ccs *{box-sizing:border-box;min-width:0}
+.ccs section{padding:56px 20px;margin:0}
+.ccs .in{max-width:1180px;margin:0 auto;padding:0}
+.ccs h1,.ccs h2,.ccs h3{font-family:Archivo,Arial,sans-serif;font-stretch:88%;font-weight:750;color:inherit;letter-spacing:-.01em;text-transform:none;text-wrap:balance;margin:0}
+.ccs h1{font-size:clamp(38px,5.6cqi,66px);line-height:1.03}
+.ccs h2{font-size:clamp(29px,3.6cqi,44px);line-height:1.08}
+.ccs h3{font-size:19px;line-height:1.3}
+.ccs p{font-size:17px;line-height:1.55;color:inherit;margin:14px 0 0;max-width:62ch}
+.ccs .lead{font-size:19px}
+.ccs .small{font-size:14px}
+.ccs a{color:#25660d;text-decoration:underline;text-underline-offset:3px}
+.ccs a:focus-visible,.ccs summary:focus-visible{outline:3px solid #17210f;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.ccs img{display:block;width:100%;height:auto;max-width:100%}
+.ccs figure{margin:0}
+.ccs ul,.ccs ol{list-style:none;margin:0;padding:0}
+.ccs .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.ccs .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border-radius:6px;border:2px solid transparent;font:700 17px/1.2 Archivo,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.ccs .btn.g{background:#2f7d12;color:#fff}
+.ccs .btn.g:hover{background:#225c0c}
+.ccs .btn.w{background:#fff;color:#17210f}
+.ccs .btn.w:hover{background:#e3f0d9}
+.ccs .btn.o{border-color:#fff;color:#fff}
+.ccs .btn.o:hover{background:#fff;color:#17210f}
+.ccs .btn.l{border-color:#2f7d12;color:#25660d}
+.ccs .btn.l:hover{background:#eef6e7}
+.ccs .hero{position:relative;display:flex;align-items:flex-end;min-height:660px;padding:0 20px 36px;background:#1c3d0e;color:#fff;overflow:hidden}
+.ccs .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 34%}
+.ccs .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(14,36,5,.93) 0,rgba(14,36,5,.8) 42%,rgba(14,36,5,0) 68%)}
+.ccs .hero .in{position:relative;z-index:1;width:100%}
+.ccs .hero h1{max-width:13em}
+.ccs .hero p{font-size:19px;max-width:34em}
+.ccs .facts{padding:26px 20px;background:#17210f;color:#fff}
+.ccs .facts ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+.ccs .facts li{font-size:15px;line-height:1.4;color:#d5e3ca}
+.ccs .facts strong{display:block;font-size:17px;color:#fff}
+.ccs .field{background:#f3f7ee;padding-left:0;padding-right:0}
+.ccs .field>.in{padding:0 20px}
+.ccs .field .more{display:inline-block;margin-top:24px;padding:10px 0;font-weight:700}
+.ccs .mown{margin-top:28px}
+.ccs .mown li{background:#2f7d12;color:#fff;padding:20px max(20px,calc((100cqi - 1180px)/2))}
+.ccs .mown li:nth-child(even){background:#25660d}
+.ccs .mown strong{display:block;font-size:clamp(23px,3cqi,34px);font-stretch:88%;font-weight:750;line-height:1.12}
+.ccs .mown span{display:block;margin-top:5px;font-size:17px}
+.ccs .trio{display:grid;gap:30px;margin-top:28px}
+.ccs .trio img{aspect-ratio:4/3;object-fit:cover}
+.ccs figcaption{padding-top:12px;font-size:16px;line-height:1.45}
+.ccs figcaption strong{display:block;font-size:21px;font-weight:700;line-height:1.3}
+.ccs .also{margin-top:30px;max-width:none}
+.ccs .says{background:#17210f;color:#fff}
+.ccs .quotes{display:grid;gap:30px;margin-top:30px}
+.ccs blockquote{margin:0;padding:0;border:0}
+.ccs blockquote p{font-size:26px;line-height:1.2;font-weight:600;font-stretch:88%;margin:0}
+.ccs cite{display:block;margin-top:10px;font-size:15px;font-style:normal;color:#b9d6a5}
+.ccs .says .small{margin-top:28px;color:#d5e3ca}
+.ccs .two{display:grid;gap:32px}
+.ccs .steps{margin-top:22px;border-left:4px solid #2f7d12}
+.ccs .steps li{padding:0 0 20px 20px;font-size:17px;line-height:1.5}
+.ccs .steps li:last-child{padding-bottom:0}
+.ccs .steps strong{display:block;font-size:20px;line-height:1.3}
+.ccs .pic{aspect-ratio:4/3;object-fit:cover}
+.ccs .pale{background:#f3f7ee}
+.ccs .towns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.ccs .towns li{padding:9px 0;border-bottom:1px solid #c6d8b8;font-size:18px;font-weight:600;line-height:1.4}
+.ccs .cta{background:#2f7d12;color:#fff}
+.ccs .cta .in{display:grid;gap:4px}
+.ccs .cta p{font-size:19px}
+.ccs .phead{padding-bottom:40px}
+.ccs .field .after{margin-top:22px}
+.ccs .pair{display:grid;gap:14px}
+.ccs .pair img{aspect-ratio:3/2;object-fit:cover}
+.ccs dl{margin:20px 0 0}
+.ccs dt{font-size:20px;font-weight:700;line-height:1.3;margin-top:18px}
+.ccs dd{margin:4px 0 0;font-size:17px}
+.ccs details{border-bottom:1px solid #c6d8b8}
+.ccs summary{padding:15px 0;font-size:18px;font-weight:700;line-height:1.35;cursor:pointer}
+.ccs details p{margin:0 0 18px}
+.ccs .svcs{padding-top:0}
+.ccs .svcs article{display:grid;gap:18px;margin-bottom:44px}
+.ccs .svcs article:last-child{margin-bottom:0}
+.ccs .svcs img{aspect-ratio:3/2;object-fit:cover}
+.ccs .gal{padding-top:0}
+.ccs .cols{columns:1;column-gap:20px}
+.ccs .cols figure{break-inside:avoid;margin:0 0 26px}
+.ccs .sq{aspect-ratio:1;object-fit:cover;object-position:50% 28%}
+.ccs .side{background:#f3f7ee;padding:26px 24px}
+.ccs .side h2{font-size:26px}
+.ccs .side h3{margin-top:22px}
+.ccs .side p{margin-top:6px;overflow-wrap:anywhere}
+.ccs .side .big{font-size:26px;font-weight:700}
+@container (min-width:560px){
+.ccs .cols{columns:2}
+.ccs .pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container (min-width:800px){
+.ccs section{padding:84px 40px}
+.ccs .hero{min-height:700px;padding:0 40px 52px}
+.ccs .hero img{object-position:50% 40%}
+.ccs .hero::after{background:linear-gradient(to top,rgba(14,36,5,.92) 0,rgba(14,36,5,.74) 45%,rgba(14,36,5,0) 64%)}
+.ccs .pair{grid-template-columns:minmax(0,1fr)}
+.ccs .facts{padding:28px 40px}
+.ccs .facts ul{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ccs .field{padding-left:0;padding-right:0}
+.ccs .field>.in{padding:0 40px;max-width:1260px}
+.ccs .mown li{display:grid;grid-template-columns:1.15fr 1fr;gap:32px;align-items:center;padding:22px max(40px,calc((100cqi - 1180px)/2))}
+.ccs .mown span{margin:0;font-size:18px}
+.ccs .trio,.ccs .quotes{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ccs .two{grid-template-columns:1fr 1.1fr;gap:64px}
+.ccs .mid{align-items:center}
+.ccs .cta .in{grid-template-columns:1fr auto;align-items:center;gap:48px}
+.ccs .cta .btns{margin:0}
+.ccs .towns{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ccs .phead{padding-top:72px;padding-bottom:52px}
+.ccs .svcs,.ccs .gal{padding-top:0}
+.ccs .svcs article{grid-template-columns:1.25fr 1fr;gap:56px;align-items:center;margin-bottom:56px}
+.ccs .svcs article:nth-child(even) img{order:2}
+.ccs .svcs article:nth-child(even){grid-template-columns:1fr 1.25fr}
+.ccs .cols{columns:3}
+}
+
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "LocalBusiness",
+ "@id": "https://www.classiccutsolutions.com/#business",
+ "name": "Classic Cut Solutions LLC",
+ "url": "https://www.classiccutsolutions.com/",
+ "description": "Family-owned lawn and grounds care for commercial, HOA and common-area properties in Putnam and St. Johns counties, Florida.",
+ "telephone": "+1-904-669-4949",
+ "email": "classiccutsolutions@yahoo.com",
+ "foundingDate": "2022",
+ "founder": {
+  "@type": "Person",
+  "name": "Jason Mickler"
+ },
+ "address": {
+  "@type": "PostalAddress",
+  "addressLocality": "Palatka",
+  "addressRegion": "FL",
+  "addressCountry": "US"
+ },
+ "areaServed": [
+  {
+   "@type": "Place",
+   "name": "Palatka, FL"
+  },
+  {
+   "@type": "Place",
+   "name": "East Palatka, FL"
+  },
+  {
+   "@type": "Place",
+   "name": "San Mateo, FL"
+  },
+  {
+   "@type": "Place",
+   "name": "Interlachen, FL"
+  },
+  {
+   "@type": "Place",
+   "name": "Crescent City, FL"
+  },
+  {
+   "@type": "Place",
+   "name": "Satsuma, FL"
+  },
+  {
+   "@type": "Place",
+   "name": "Hastings, FL"
+  },
+  {
+   "@type": "Place",
+   "name": "Elkton, FL"
+  },
+  {
+   "@type": "Place",
+   "name": "St. Augustine, FL"
+  },
+  {
+   "@type": "Place",
+   "name": "World Golf Village, FL"
+  },
+  {
+   "@type": "Place",
+   "name": "SilverLeaf, FL"
+  },
+  {
+   "@type": "Place",
+   "name": "Fruit Cove, FL"
+  }
+ ],
+ "openingHoursSpecification": {
+  "@type": "OpeningHoursSpecification",
+  "dayOfWeek": [
+   "Monday",
+   "Tuesday",
+   "Wednesday",
+   "Thursday",
+   "Friday"
+  ],
+  "opens": "07:00",
+  "closes": "16:00"
+ },
+ "sameAs": [
+  "https://www.facebook.com/1129312849895414"
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Do you have a minimum property size?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Tell us about the property and we will come look at it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can you send a certificate of insurance and a W-9?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Ask for them and we will send both."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How often do you come out?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Weekly or biweekly contracts are our main offer. We also do one-time cleanups."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How soon will I hear back?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Jason calls back within 1 business day."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does a bid work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "We walk the property, then send a written quote. Some bids need a subcontractor's price, so we do not promise a set date."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you handle storm debris?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Storm debris cleanup is a fast response service. Call (904) 669-4949."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What are your hours?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Monday to Friday, 7 AM to 4 PM. We are closed on major holidays."
+   }
+  }
+ ]
+}
+</script>
+</head><body>
+<a class="skip" href="#main" id="skip">Skip to content</a>
+<div class="pv">Design preview by Putnam Lead Group. Not the live site.</div>
+<header class="top"><div class="bar"><a class="logo" href="#home"><img src="img/logo.png" alt="" width="520" height="477"><span>Classic Cut<br>Solutions</span></a>
+<nav id="nav" aria-label="Main"><a href="#home">Home</a><a href="#commercial">Commercial and HOA</a><a href="#services">Services</a><a href="#work">Our work</a><a class="nb" href="#request-a-bid">Request a bid</a></nav>
+<a class="num" href="tel:+19046694949">(904) 669-4949</a><a class="call" href="#request-a-bid">Get a bid</a>
+<button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button></div></header>
+<main id="main" tabindex="-1" style="outline:0">
+<div class="view ccs" id="v-home"><section class="hero"><img src="img/truck-striped-lawn.jpg" alt="Classic Cut Solutions truck and equipment trailer beside a freshly mowed lawn" width="1070" height="1600">
+<div class="in"><h1>Grounds that look cared for. Every visit.</h1>
+<p>Weekly and biweekly grounds care for HOAs, offices, retail and public properties in Putnam and St. Johns counties.</p>
+<div class="btns"><a class="btn w" href="#request-a-bid">Request a bid</a><a class="btn o" href="tel:+19046694949">Call (904) 669-4949</a></div></div></section>
+<section class="facts"><ul class="in"><li><strong>Family-owned</strong>Started in 2022</li><li><strong>Two crews, two trucks</strong>Monday to Friday</li><li><strong>Paperwork ready</strong>Insurance certificate and W-9 on request</li><li><strong>Any size property</strong>No minimum</li></ul></section>
+<section class="field"><div class="in"><h2>Properties people see every day</h2><p class="lead">We look after commercial sites and common grounds, and some homes too.</p></div><ul class="mown"><li><strong>HOAs and common areas</strong><span>Entrances, sidewalks and shared lawns.</span></li><li><strong>Medical and professional offices</strong><span>Frontage, beds and walkways your visitors use.</span></li><li><strong>Retail centers and restaurants</strong><span>Curb beds, islands and storefront strips.</span></li><li><strong>Government and public properties</strong><span>Public lawns and grounds.</span></li><li><strong>Property managers with several sites</strong><span>One number to call for all of them.</span></li></ul>
+<div class="in"><a class="more" href="#commercial">See commercial and HOA care</a></div></section>
+<section><div class="in"><h2>What the crew takes care of</h2>
+<div class="trio"><figure><img src="img/striped-front-lawn.jpg" alt="Lawn with fresh mowing stripes" width="1200" height="1540" loading="lazy"><figcaption><strong>Mowing and edging</strong>Mowed, edged, trimmed and blown clean.</figcaption></figure>
+<figure><img src="img/long-hedge.jpg" alt="Long, evenly trimmed hedge beside a green lawn" width="1200" height="1200" loading="lazy"><figcaption><strong>Hedges and shrubs</strong>Trimmed to a clean, even line.</figcaption></figure>
+<figure><img src="img/planted-bed.jpg" alt="Planting bed with fresh dark mulch beside a sidewalk" width="900" height="900" loading="lazy"><figcaption><strong>Mulch and pine straw</strong>Fresh mulch or pine straw to bring tired beds back.</figcaption></figure></div>
+<p class="also">Also: leaf and debris cleanup, storm debris cleanup, irrigation checks and one-time cleanups. <a href="#services">See all services</a></p></div></section>
+<section class="says"><div class="in"><h2>5 Google reviews. All 5 stars.</h2>
+<div class="quotes"><blockquote><p>“He has that good old-fashioned Southern charm”</p><cite>Google review, December 2026</cite></blockquote><blockquote><p>“always prompt and professional”</p><cite>Google review, December 2026</cite></blockquote><blockquote><p>“professional, courteous, and detailed”</p><cite>Google review, December 2026</cite></blockquote></div><p class="small">Short excerpts. Review count as of December 22, 2026.</p></div></section>
+<section><div class="in two mid"><div><h2>From first call to first cut</h2><ol class="steps"><li><strong>Call or send the form.</strong> Jason, the owner, usually answers the phone himself.</li><li><strong>Hear back within 1 business day.</strong> If you miss him, Jason calls you back.</li><li><strong>We walk the property.</strong> We look at what it needs and how often.</li><li><strong>You get a written quote.</strong> Weekly, biweekly or one-time.</li></ol></div><img class="pic" src="img/sidewalk-edge.jpg" alt="Green lawn cut to a clean edge along a sidewalk" width="1200" height="1200" loading="lazy"></div></section>
+<section class="pale"><div class="in two"><div><h2>Where we work</h2><p>Based in Palatka, working across Putnam and St. Johns counties. Not sure if we reach you? Call <a href="tel:+19046694949">(904) 669-4949</a>.</p></div>
+<ul class="towns"><li>Palatka</li><li>East Palatka</li><li>San Mateo</li><li>Interlachen</li><li>Crescent City</li><li>Satsuma</li><li>Hastings</li><li>Elkton</li><li>St. Augustine</li><li>World Golf Village</li><li>SilverLeaf</li><li>Fruit Cove</li></ul></div></section><section class="cta"><div class="in"><div><h2>Have a property that needs a crew?</h2><p>Tell us where it is and what it needs. We will walk it and send a written quote.</p></div>
+<div class="btns"><a class="btn w" href="#request-a-bid">Request a bid</a><a class="btn o" href="tel:+19046694949">Call (904) 669-4949</a></div></div></section></div>
+<div class="view ccs" id="v-commercial" hidden><section class="phead"><div class="in two mid"><div><h1>Grounds care for commercial and HOA properties</h1><p class="lead">A weekly or biweekly contract, two crews, and the owner on the phone.</p><div class="btns"><a class="btn g" href="#request-a-bid">Request a bid</a><a class="btn l" href="tel:+19046694949">Call (904) 669-4949</a></div></div><img class="pic" src="img/wide-frontage.jpg" alt="Wide front lawn with straight mowing lines leading to a white building" width="960" height="850"></div></section>
+<section class="field"><div class="in"><h2>Who we work for</h2></div><ul class="mown"><li><strong>HOAs and common areas</strong><span>Entrances, sidewalks and shared lawns.</span></li><li><strong>Medical and professional offices</strong><span>Frontage, beds and walkways your visitors use.</span></li><li><strong>Retail centers and restaurants</strong><span>Curb beds, islands and storefront strips.</span></li><li><strong>Government and public properties</strong><span>Public lawns and grounds.</span></li><li><strong>Property managers with several sites</strong><span>One number to call for all of them.</span></li></ul><div class="in"><p class="after">We also take care of some homes.</p></div></section>
+<section><div class="in two mid"><div class="pair"><img src="img/entrance-bed.jpg" alt="Neighborhood entrance bed with red mulch, a sago palm and a trimmed hedge" width="545" height="274" loading="lazy"><img src="img/storefront-bed.jpg" alt="Storefront bed with ornamental grasses and fresh red mulch" width="625" height="430" loading="lazy"></div><div><h2>What a manager gets</h2><dl><dt>A contract that fits the site</dt><dd>Weekly or biweekly visits are our main work. One-time cleanups are available too.</dd><dt>Two crews and two trucks</dt><dd>Out Monday to Friday, 7 AM to 4 PM.</dd><dt>Paperwork for your file</dt><dd>Written quote, plus a certificate of insurance and W-9 on request.</dd><dt>The owner on the phone</dt><dd>Jason usually answers <a href="tel:+19046694949">(904) 669-4949</a>. If he misses you, he calls back within 1 business day.</dd></dl></div></div></section>
+<section class="pale"><div class="in two"><h2>Questions managers ask</h2><div class="faq"><details open><summary>Do you have a minimum property size?</summary><p>No. Tell us about the property and we will come look at it.</p></details><details><summary>Can you send a certificate of insurance and a W-9?</summary><p>Yes. Ask for them and we will send both.</p></details><details><summary>How often do you come out?</summary><p>Weekly or biweekly contracts are our main offer. We also do one-time cleanups.</p></details><details><summary>How soon will I hear back?</summary><p>Jason calls back within 1 business day.</p></details><details><summary>How does a bid work?</summary><p>We walk the property, then send a written quote. Some bids need a subcontractor's price, so we do not promise a set date.</p></details><details><summary>Do you handle storm debris?</summary><p>Yes. Storm debris cleanup is a fast response service. Call (904) 669-4949.</p></details><details><summary>What are your hours?</summary><p>Monday to Friday, 7 AM to 4 PM. We are closed on major holidays.</p></details></div></div></section>
+<section class="cta"><div class="in"><div><h2>Managing more than one site?</h2><p>Send them all in one request. We will walk each one and quote it in writing.</p></div>
+<div class="btns"><a class="btn w" href="#request-a-bid">Request a bid</a><a class="btn o" href="tel:+19046694949">Call (904) 669-4949</a></div></div></section></div>
+<div class="view ccs" id="v-services" hidden><section class="phead"><div class="in"><h1>Lawn and grounds services</h1><p class="lead">Put them together in one weekly or biweekly contract, or book a one-time cleanup.</p></div></section>
+<section class="svcs"><div class="in"><article><img src="img/striped-front-lawn.jpg" alt="Lawn with fresh mowing stripes" width="1200" height="1540" loading="lazy"><div><h2>Mowing, edging, trimming and blowing</h2><p>The regular visit. Lawns mowed, edges cut along walks and curbs, tight spots trimmed, and clippings blown off the pavement.</p></div></article><article><img src="img/hedge-crape-myrtle.jpg" alt="Long hedge trimmed into a clean block" width="1140" height="1100" loading="lazy"><div><h2>Hedge and shrub trimming</h2><p>Hedges and shrubs kept even, in shape and clear of walks and windows.</p></div></article><article><img src="img/mulch-palms.jpg" alt="Palm bed with fresh dark mulch along a paver drive" width="1200" height="1120" loading="lazy"><div><h2>Mulch, pine straw and bed restoration</h2><p>Fresh mulch or pine straw to bring tired beds back.</p></div></article></div></section>
+<section class="field solo"><div class="in"><h2>Cleanups and checks</h2></div><ul class="mown"><li><strong>Leaf and debris cleanup</strong><span>Leaves and debris cleared from lawns, beds and pavement.</span></li><li><strong>Storm debris cleanup</strong><span>Fast response after a storm to clear what came down on the grounds. Call (904) 669-4949.</span></li><li><strong>Irrigation checks</strong><span>We check the sprinkler system and tell you what we find.</span></li><li><strong>One-time cleanups</strong><span>A single visit to get a property back in shape, with or without a contract.</span></li></ul></section>
+<section><div class="in ask"><h2>Need something not listed?</h2><p>Ask Jason at <a href="tel:+19046694949">(904) 669-4949</a>. He will tell you if it is something we do.</p></div></section>
+<section class="cta"><div class="in"><div><h2>Not sure what the property needs?</h2><p>That is what the walk-through is for. We look, then send a written quote.</p></div>
+<div class="btns"><a class="btn w" href="#request-a-bid">Request a bid</a><a class="btn o" href="tel:+19046694949">Call (904) 669-4949</a></div></div></section></div>
+<div class="view ccs" id="v-work" hidden><section class="phead"><div class="in"><h1>Our work</h1><p class="lead">Real photos from Classic Cut jobs.</p></div></section>
+<section class="gal"><div class="in cols"><figure><img src="img/wide-frontage.jpg" alt="Wide front lawn with straight mowing lines leading to a white building" width="960" height="850" loading="lazy"><figcaption>Straight lines on a wide front lawn</figcaption></figure><figure><img src="img/entrance-bed.jpg" alt="Neighborhood entrance bed with red mulch and a sago palm" width="545" height="274" loading="lazy"><figcaption>Neighborhood entrance bed</figcaption></figure><figure><img src="img/long-hedge.jpg" alt="Long, evenly trimmed hedge beside a green lawn" width="1200" height="1200" loading="lazy"><figcaption>Long hedge, freshly trimmed</figcaption></figure><figure><img class="sq" src="img/truck-striped-lawn.jpg" alt="Classic Cut truck and trailer beside a mowed lawn" width="1070" height="1600" loading="lazy"><figcaption>One of our two trucks on a mowing day</figcaption></figure><figure><img src="img/storefront-bed.jpg" alt="Storefront bed with ornamental grasses and red mulch" width="625" height="430" loading="lazy"><figcaption>Storefront bed with fresh mulch</figcaption></figure><figure><img src="img/mulch-beds-roses.jpg" alt="Front beds with dark mulch, roses and a sago palm" width="1200" height="800" loading="lazy"><figcaption>Fresh mulch, clean bed lines</figcaption></figure><figure><img src="img/sidewalk-edge.jpg" alt="Lawn cut to a clean edge along a sidewalk" width="1200" height="1200" loading="lazy"><figcaption>Clean edge along the walk</figcaption></figure><figure><img src="img/planted-bed.jpg" alt="Planting bed with dark mulch and boulders beside a sidewalk" width="900" height="900" loading="lazy"><figcaption>Planted bed with fresh mulch</figcaption></figure><figure><img src="img/striped-front-lawn.jpg" alt="Lawn with fresh mowing stripes" width="1200" height="1540" loading="lazy"><figcaption>Fresh stripes</figcaption></figure><figure><img src="img/hedge-crape-myrtle.jpg" alt="Trimmed hedge with crape myrtles in bloom" width="1140" height="1100" loading="lazy"><figcaption>Hedge trimmed in crape myrtle season</figcaption></figure><figure><img src="img/mulch-palms.jpg" alt="Palm bed with dark mulch along a paver drive" width="1200" height="1120" loading="lazy"><figcaption>Palm bed, mulched to the pavers</figcaption></figure></div></section>
+<section class="cta"><div class="in"><div><h2>Want your property to look like this?</h2><p>Tell us about it. We will walk it and send a written quote.</p></div>
+<div class="btns"><a class="btn w" href="#request-a-bid">Request a bid</a><a class="btn o" href="tel:+19046694949">Call (904) 669-4949</a></div></div></section></div>
+<div class="view ccs" id="v-request-a-bid" hidden><section class="phead"><div class="in"><h1>Request a bid</h1><p class="lead">Tell us about the property. Jason calls back within 1 business day, then we walk it and send a written quote.</p></div></section><section><div class="in bid"><form id="bid" novalidate><p class="note">This is a preview. The form does not send anything.</p>
+<div class="f2"><label for="f-name">Name<input id="f-name" autocomplete="name" required></label><label for="f-phone">Phone<input id="f-phone" type="tel" autocomplete="tel" required></label></div>
+<div class="f2"><label for="f-email">Email<input id="f-email" type="email" autocomplete="email" required></label><label for="f-type">Property type<select id="f-type" required><option value="">Choose one</option><option>HOA or common area</option><option>Medical or professional office</option><option>Retail center or restaurant</option><option>Government or public property</option><option>More than one site</option><option>Home</option><option>Other</option></select></label></div>
+<label for="f-addr">Property address or area<input id="f-addr" required></label>
+<fieldset><legend>What do you need?</legend><div class="f2 chk"><label for="n0"><input type="checkbox" id="n0">Weekly or biweekly contract</label><label for="n1"><input type="checkbox" id="n1">Mowing and edging</label><label for="n2"><input type="checkbox" id="n2">Hedge and shrub trimming</label><label for="n3"><input type="checkbox" id="n3">Mulch or pine straw</label><label for="n4"><input type="checkbox" id="n4">Leaf or debris cleanup</label><label for="n5"><input type="checkbox" id="n5">Storm debris cleanup</label><label for="n6"><input type="checkbox" id="n6">Irrigation check</label><label for="n7"><input type="checkbox" id="n7">One-time cleanup</label></div></fieldset>
+<label for="f-notes">Notes (optional)<textarea id="f-notes" rows="4"></textarea></label>
+<p>Have photos? Text them to <a href="tel:+19046694949">(904) 669-4949</a>.</p>
+<button class="btn g" type="submit">Request a bid</button><p id="msg" role="status" tabindex="-1"></p></form><aside class="side"><h2>Rather talk?</h2><p class="big"><a href="tel:+19046694949">(904) 669-4949</a></p><p>Jason usually answers.<br>Monday to Friday, 7 AM to 4 PM.<br>Closed major holidays.</p><h3>Have photos?</h3><p>Text them to <a href="tel:+19046694949">(904) 669-4949</a>.</p><h3>Email</h3><p><a href="mailto:classiccutsolutions@yahoo.com">classiccutsolutions@yahoo.com</a></p><h3>Need paperwork?</h3><p>Certificate of insurance and W-9 on request.</p></aside></div></section></div>
+</main>
+<footer><div class="g"><div><b>Classic Cut Solutions LLC</b><p>Family-owned lawn and grounds care, started in 2022. Palatka, Florida.</p></div>
+<div><b>Hours</b><p>Monday to Friday, 7 AM to 4 PM<br>Closed major holidays</p></div>
+<div><b>Contact</b><p><a href="tel:+19046694949">(904) 669-4949</a><br><a href="mailto:classiccutsolutions@yahoo.com">classiccutsolutions@yahoo.com</a><br><a href="https://www.facebook.com/1129312849895414" target="_blank" rel="noopener">Classic Cut on Facebook</a></p></div>
+<p class="links"><a href="#home">Home</a><a href="#commercial">Commercial and HOA</a><a href="#services">Services</a><a href="#work">Our work</a><a href="#request-a-bid">Request a bid</a></p>
+<p class="end">© 2026 Classic Cut Solutions LLC</p></div></footer>
+<script>{
+const T={"home": "Grounds care in Palatka and St. Augustine | Classic Cut", "commercial": "Commercial and HOA grounds care | Classic Cut Solutions", "services": "Mowing, hedges, mulch and cleanups | Classic Cut Solutions", "work": "Our work: lawns, beds and hedges | Classic Cut Solutions", "request-a-bid": "Request a grounds care bid | Classic Cut Solutions"},$=i=>document.getElementById(i),nav=$('nav'),menu=$('menu');
+const shut=()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='Menu'};
+const go=first=>{let k=location.hash.slice(1);if(k==='bid')k='request-a-bid';if(!Object.hasOwn(T,k))k='home';
+for(const n in T)$('v-'+n).hidden=n!==k;document.title=T[k];
+nav.querySelectorAll('a').forEach(a=>a.getAttribute('href')==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+shut();scrollTo(0,0);if(first!==true)$('main').focus({preventScroll:true})};
+addEventListener('hashchange',go);go(true);
+$('skip').addEventListener('click',e=>{e.preventDefault();$('main').focus()});
+menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o);menu.textContent=o?'Close':'Menu'});
+nav.addEventListener('click',e=>{if(e.target.closest('a'))shut()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){shut();menu.focus()}});
+$('bid').addEventListener('submit',e=>{e.preventDefault();$('msg').textContent='This is a preview, so nothing was sent.';$('msg').focus()});
+}</script></body></html>

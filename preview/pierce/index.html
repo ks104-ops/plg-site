@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pierce page previews</title>
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#15202B">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Pierce Metal Fab", "telephone": "+1-386-336-2905", "url": "https://www.piercemetalfab.com/", "address": {"@type": "PostalAddress", "streetAddress": "3816 Reid St", "addressLocality": "Palatka", "addressRegion": "FL", "postalCode": "32177", "addressCountry": "US"}, "areaServed": "United States", "description": "Fiber laser cutting, tube laser cutting, CNC press brake forming, welding and powder coating."}</script>
+<style>:root{color-scheme:light}
+/* Pierce Metal Fab — site styles */
+:root{
+  --blue:#1E46C8; --blue-dark:#152F86; --blue-soft:#E3E9FB; --blue-light:#9FB4FF;
+  --steel:#15202B; --bg:#F5F7F8; --gray:#E9EDF1; --line:#D2D8DE; --line-soft:#E4E9ED;
+  --text:#15202B; --body:#3E4B56; --muted:#5A6772; --on-dark:#C9D3DB; --on-dark-2:#B7C2CB; --white:#FFFFFF;
+  --fill-bg:#FFF1DB; --fill-ink:#9A4A00;
+  --f-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--f-body);font-size:16px;line-height:1.55}
+img{max-width:100%;display:block}
+a{color:var(--blue)}a:hover{color:var(--blue-dark)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
+@media (max-width:600px){.wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;z-index:99;background:var(--white);padding:8px 12px}
+
+/* type */
+.display{font-family:var(--f-display);font-weight:700;text-transform:uppercase;line-height:.95;letter-spacing:.005em;margin:0;text-wrap:balance}
+h1.display{font-size:clamp(2.6rem,6vw,4.4rem)}
+h2.display{font-size:clamp(2rem,4.2vw,3rem);line-height:1}
+h2.display.sm{font-size:clamp(1.7rem,3.4vw,2.3rem)}
+h3{margin:0;font-size:1.2rem;line-height:1.3}
+.eyebrow{font-family:var(--f-mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin:0}
+.eyebrow.muted{color:var(--muted)}.eyebrow a{color:inherit}
+.lead{font-size:1.15rem;color:var(--body);margin:0;max-width:36em}
+p{margin:0}
+.body{color:var(--body)}
+.accent{color:var(--blue)}
+.stack{display:flex;flex-direction:column;gap:12px}
+.stack-lg{display:flex;flex-direction:column;gap:20px}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.fill{background:var(--fill-bg);color:var(--fill-ink);padding:0 5px;border-radius:3px;font-weight:600}
+
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:4px;font-weight:600;font-size:17px;text-decoration:none;background:var(--blue);color:var(--white);border:1.5px solid var(--blue);cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--blue-dark);border-color:var(--blue-dark);color:var(--white)}
+.btn.outline{background:transparent;color:var(--steel);border-color:var(--steel)}
+.btn.outline:hover{background:var(--steel);color:var(--white)}
+.btn.white{background:var(--white);color:var(--steel);border-color:var(--white)}
+.btn.white:hover{background:var(--blue-soft);color:var(--steel)}
+.btn.outline-white{background:transparent;color:var(--white);border-color:var(--white)}
+.btn.outline-white:hover{background:var(--white);color:var(--steel)}
+.btn.sm{min-height:42px;padding:9px 18px;font-size:15px}
+
+/* header */
+.topbar{background:var(--steel);color:var(--on-dark);font-family:var(--f-mono);font-size:13px}
+.topbar .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-block:7px}
+.topbar a{color:var(--white);text-decoration:none}
+@media (max-width:700px){.topbar .addr{display:none}}
+.hdr{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;padding-block:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--steel)}
+.brand .mark{width:40px;height:40px;border:2px solid var(--blue);display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-weight:700;font-size:22px;color:var(--blue)}
+.brand .name{font-family:var(--f-display);font-weight:700;font-size:26px;letter-spacing:.04em;text-transform:uppercase;line-height:1}
+.nav{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px;font-weight:500}
+.nav a{color:var(--steel);text-decoration:none;padding:10px 0;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--blue)}
+.nav a[aria-current=page]{color:var(--blue);border-bottom-color:var(--blue)}
+.menu-btn{display:none;background:none;border:1.5px solid var(--line);border-radius:4px;min-height:44px;padding:8px 12px;font:inherit;font-weight:600;color:var(--steel);cursor:pointer}
+.hdr-actions{display:flex;gap:10px;align-items:center}
+@media (max-width:1060px){
+  .menu-btn{display:inline-flex;align-items:center}
+  .nav{display:none;order:3;width:100%;flex-direction:column;gap:0;border-top:1px solid var(--line);padding-top:6px}
+  .nav.open{display:flex}
+  .nav a{padding:12px 0;border-bottom:1px solid var(--line-soft)}
+  .nav a[aria-current=page]{border-bottom-color:var(--line-soft)}
+}
+@media (max-width:480px){.hdr .wrap{column-gap:10px}.brand{gap:8px;min-width:0}.brand .mark{width:34px;height:34px;font-size:19px}.brand .name{font-size:20px}.hdr .quote-btn{display:none}.hdr-actions{margin-left:auto}}
+
+/* sections */
+.section{padding-block:72px}
+.section.tight{padding-block:40px}
+@media (max-width:700px){.section{padding-block:48px}.section.tight{padding-block:28px}}
+.band-white{background:var(--white);border-bottom:1px solid var(--line)}
+.band-dark{background:var(--steel);color:var(--white)}
+.band-dark .lead,.band-dark .body{color:var(--on-dark)}
+.band-dark .eyebrow{color:var(--blue-light)}
+.band-gray{background:var(--gray);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.split{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.split > *{flex:1 1 440px;min-width:0}
+.split.top{align-items:flex-start}
+.head-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 40px}
+.head-row > :first-child{flex:1 1 520px;min-width:0}
+.hero{padding-block:56px}
+@media (max-width:700px){.hero{padding-block:36px}}
+
+/* photos */
+.photo{position:relative;background-color:var(--line-soft);background-image:repeating-linear-gradient(135deg,rgba(21,32,43,.05) 0 1px,transparent 1px 12px);border-radius:4px;aspect-ratio:4/3;width:100%;overflow:hidden}
+.photo.wide{aspect-ratio:3/2}
+.photo span{position:absolute;left:12px;bottom:12px;right:12px;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.photo span b{background:var(--white);padding:3px 6px;font-weight:400}
+.photo img{width:100%;height:100%;object-fit:cover}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.grid.wide{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.grid.narrow{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:4px;padding:22px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card .k{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.card p{color:var(--body);font-size:15px}
+.card ul{margin:0;padding-left:18px;color:var(--body);font-size:15px}
+.card.flush{padding:0;overflow:hidden;gap:0}
+.card.flush .photo{border-radius:0}
+.card.flush .in{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card .more{margin-top:auto;font-weight:600;font-size:15px;padding-top:6px}
+.stat{background:var(--white);border:1px solid var(--line);border-radius:4px;padding:16px 18px}
+.stat .k{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.stat .v{font-family:var(--f-mono);font-size:19px}
+.stat .v.t{font-family:var(--f-body);font-size:17px;font-weight:600}
+figure{margin:0;display:flex;flex-direction:column;gap:10px}
+figcaption{font-size:15px}figcaption span{color:var(--muted)}
+
+/* spec strip */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px 32px;padding-block:24px}
+.stats div{display:flex;flex-direction:column;gap:2px}
+.stats b{font-family:var(--f-display);font-weight:700;font-size:34px;line-height:1}
+.stats span{font-size:14px;color:var(--on-dark-2)}
+
+/* tables */
+.table-box{background:var(--white);border:1px solid var(--line);border-radius:4px;overflow-x:auto}
+table.spec{width:100%;border-collapse:collapse;font-size:15px;min-width:620px}
+table.spec caption{text-align:left;padding:18px 20px 6px;font-family:var(--f-display);font-weight:700;font-size:24px;text-transform:uppercase;letter-spacing:.03em}
+table.spec th,table.spec td{padding:13px 20px;border-bottom:1px solid var(--line-soft);text-align:left;vertical-align:top}
+table.spec tr:last-child th,table.spec tr:last-child td{border-bottom:0}
+table.spec thead th{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;border-bottom:1px solid var(--line)}
+table.spec tbody th{font-weight:600}
+table.spec td{font-family:var(--f-mono);font-size:14px}
+.table-note{padding:10px 20px 16px;font-size:13px;color:var(--muted)}
+
+/* lists */
+.list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.list.body{color:var(--body)}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:4px;padding:26px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.panel.dark{background:var(--steel);color:var(--white);border-color:var(--steel)}
+.panel.dark .body,.panel.dark li{color:var(--on-dark)}
+.panel.dark b{color:var(--white)}
+.checks{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 24px;font-size:15px}
+.flow{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.flow li{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:4px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.flow .n{font-family:var(--f-mono);color:var(--blue)}
+.flow .d{color:var(--body);font-size:15px}
+.steps3{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px}
+.steps3 li{display:flex;gap:14px;align-items:baseline}
+.steps3 .n{font-family:var(--f-mono);font-weight:500;color:var(--blue)}
+
+/* example quote */
+.example{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.example .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.example .grid2 div{background:var(--white);padding:8px 10px;border-radius:3px;font-family:var(--f-mono);font-size:14px}
+.example .grid2 small{display:block;font-family:var(--f-body);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.example .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--steel);padding-top:10px}
+.example .tot span{font-family:var(--f-display);font-weight:700;font-size:20px;text-transform:uppercase}
+.example .tot b{font-family:var(--f-mono);font-size:22px;color:var(--blue);font-weight:500}
+
+/* reviews */
+blockquote{margin:0}
+.review{background:var(--white);border:1px solid var(--line);border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.review p{font-size:17px}.review footer{font-size:14px;color:var(--muted)}
+
+/* cta */
+.cta{background:var(--blue);color:var(--white);border-radius:6px;padding:44px 40px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+.cta > div{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.cta p{color:var(--blue-soft);font-size:17px}
+@media (max-width:600px){.cta{padding:32px 22px}}
+
+/* owner */
+.owner{display:flex;flex-wrap:wrap;gap:28px;align-items:center}
+.owner .photo{width:160px;height:160px;aspect-ratio:1;border-radius:50%;flex:0 0 auto}
+.owner blockquote{flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.owner p{font-size:20px;line-height:1.45}
+
+/* forms */
+.form{background:var(--white);border:1px solid var(--line);border-radius:4px;padding:28px;display:flex;flex-direction:column;gap:16px;min-width:0}
+@media (max-width:600px){.form{padding:20px}}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.fields.three{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label{font-size:13px;font-weight:600}
+.field .hint{font-size:13px;color:var(--muted)}
+.form input,.form select,.form textarea{font:inherit;color:var(--text);background:var(--white);border:1px solid var(--line);border-radius:4px;padding:11px 12px;width:100%;min-height:46px}
+.form textarea{resize:vertical}
+.form input[type=file]{padding:9px}
+.check{display:flex;gap:10px;align-items:center;font-size:15px}
+.check input{width:20px;height:20px;min-height:0;flex:0 0 auto}
+.hidden-field{position:absolute;left:-9999px}
+.callbox{background:var(--steel);color:var(--white);border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:4px}
+.callbox span{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--on-dark-2)}
+.callbox a{color:var(--white);text-decoration:none;font-family:var(--f-display);font-weight:700;font-size:40px;line-height:1.1}
+.info{display:flex;flex-direction:column;gap:14px}
+.info .k{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.side{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.main-col{flex:999 1 560px;min-width:0}
+
+/* footer */
+.ftr{background:var(--steel);color:var(--on-dark-2);font-size:15px}
+.ftr .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:28px;padding-block:48px 28px}
+.ftr .cols div{display:flex;flex-direction:column;gap:6px}
+.ftr b{color:var(--white);font-weight:600}
+.ftr .fname{font-family:var(--f-display);font-weight:700;font-size:22px;letter-spacing:.04em;text-transform:uppercase;color:var(--white)}
+.ftr a{color:var(--on-dark-2);text-decoration:none}.ftr a:hover{color:var(--white)}
+.ftr .tel{color:var(--white)}
+.ftr .base{border-top:1px solid #2B3641;padding-block:16px 28px;font-size:13px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* the pierce way */
+.way-band{background:var(--white);border-bottom:1px solid var(--line)}
+.way-head{display:flex;flex-wrap:wrap;gap:16px 48px;align-items:flex-end;justify-content:space-between}
+.way-head > .stack{flex:1 1 560px;min-width:0}
+.way-head > p{flex:1 1 320px;min-width:0;color:var(--body);font-size:1.05rem}
+.way{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0;border-top:2px solid var(--steel)}
+.way > div{padding:22px 24px 22px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.way h3{font-family:var(--f-display);font-weight:700;text-transform:uppercase;font-size:1.5rem;letter-spacing:.02em;line-height:1.05}
+.way p{color:var(--body);font-size:15px;max-width:34em}
+.way .k{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+
+/* logo */
+.brand .logo{height:60px;width:auto;display:block}
+@media (max-width:480px){.brand .logo{height:48px}}
+.ftr .flogo{height:64px;width:auto;margin-bottom:6px}
+.ftr .flogo{align-self:flex-start}
+.hdr-actions{order:3}
+@media (max-width:1060px){.hdr-actions{order:2}}
+.photo.flag{aspect-ratio:2.2/1}
+
+/* phones: stack spec table rows so nothing is cut off */
+@media (max-width:640px){table.spec{min-width:0}table.spec thead{display:none}table.spec tr{display:block;padding:10px 0;border-bottom:1px solid var(--line-soft)}table.spec tbody th,table.spec td{display:block;border-bottom:0;padding:4px 16px}table.spec tr:last-child{border-bottom:0}}
+
+.ask{font-size:15px;color:var(--body);border:1px dashed #C98A3A;background:#FFFAF1;border-radius:4px;padding:12px 14px;line-height:1.6}
+.ask .fill{margin-right:4px}
+.cta .cta-b{flex:0 1 auto;flex-direction:row}
+
+.once li::before,.once li::after,.rel li::after{box-sizing:border-box}
+.once{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.once li{position:relative;padding:34px 24px 28px 0;display:flex;flex-direction:column;gap:6px}
+.once li::before{content:"";position:absolute;top:9px;left:0;right:0;height:4px;background:var(--steel)}
+.once li:last-child::before{right:calc(100% - 20px)}
+.once li::after{content:"";position:absolute;top:0;left:0;width:22px;height:22px;border-radius:50%;background:var(--white);border:4px solid var(--steel)}
+.once li:last-child{padding-right:0;padding-left:24px;padding-bottom:36px}
+.once li:last-child::before{top:0;bottom:0;left:9px;right:auto;width:4px;height:auto;background:var(--blue)}
+.once li:last-child::after{background:var(--blue);border-color:var(--blue)}
+.once li:nth-child(3)::before{right:-10px}
+.once b{font-size:1.1rem}.once span{color:var(--body);font-size:15px}
+.phase{font-family:var(--f-display);font-weight:700;font-size:1.5rem;line-height:1.1;text-transform:uppercase;margin:0}
+.again{background:var(--blue);color:var(--white);border-radius:6px;padding:32px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 48px;margin-top:-20px}
+.again ol{list-style:none;margin:0;padding:0}
+.again .loop{display:flex;flex-direction:column;gap:16px;margin-top:18px}
+.again .loop b{display:block}.again .loop span,.again .note{color:var(--blue-soft);font-size:15px}
+.rel{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:22px!important}
+.rel li{position:relative;padding:0 6px 28px;text-align:center;font-size:14px}
+.rel li svg{width:100%;max-width:76px;display:block;margin:0 auto 8px}
+.rel li::before{content:"";position:absolute;left:0;right:0;bottom:7px;height:3px;background:var(--blue-light)}
+.rel li::after{content:"";position:absolute;left:50%;bottom:1px;width:15px;height:15px;margin-left:-7px;border-radius:50%;background:var(--white)}
+.again .note{margin-top:14px}
+@media (max-width:900px){.again{grid-template-columns:minmax(0,1fr);padding:26px 22px}
+.once{grid-template-columns:minmax(0,1fr)}
+.once li,.once li:last-child{padding:0 0 26px 40px}
+.once li::before,.once li:last-child::before{top:0;bottom:0;left:9px;right:auto;width:4px;height:auto}
+.once li:nth-child(3)::before{right:auto}}
+@media (max-width:520px){.rel{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
+.duo > div{display:flex;flex-direction:column;gap:16px}
+@media (max-width:800px){.duo{grid-template-columns:minmax(0,1fr)}}
+table.spec td.t{font-family:var(--f-body);font-size:15px;color:var(--body)}
+
+.proc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.proc article{background:var(--white);border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+.proc svg{display:block;width:100%;background:var(--blue-soft);padding:18px 14px 0}
+.proc .in{padding:22px;display:flex;flex-direction:column;gap:10px}
+.proc h3{font-family:var(--f-display);font-weight:700;font-size:2rem;line-height:1;text-transform:uppercase}
+.proc p{color:var(--body);font-size:16px}
+@media (max-width:900px){.proc{grid-template-columns:minmax(0,1fr)}}
+.tabs{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.tabs li{display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
+.tabs svg{display:block;width:100%;max-width:330px;margin:0 0 8px}
+.tabs b{font-size:1.15rem}.tabs span{color:var(--body);font-size:15px}
+@media (max-width:760px){.tabs{grid-template-columns:minmax(0,1fr);gap:32px}.tabs svg{max-width:270px}}
+.roof{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.roof li{display:flex;flex-direction:column;gap:8px}
+.roof .photo{margin-bottom:6px}
+.roof h3{font-family:var(--f-display);font-weight:700;font-size:1.7rem;line-height:1;text-transform:uppercase}
+.roof p{color:var(--on-dark);font-size:15px}
+.roof a{color:var(--white);font-weight:600;font-size:15px;margin-top:auto;padding:10px 0}
+@media (max-width:900px){.roof{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}}
+@media (max-width:420px){.roof{grid-template-columns:minmax(0,1fr)}}
+.asks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+
+.pv{background:#FFF1DB;color:#15202B;font-size:14px}
+.pv .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px}
+.pv p{padding:8px 0}.pv nav{display:flex;gap:20px}
+.pv a{color:#15202B;min-height:44px;display:inline-flex;align-items:center;font-weight:600}
+.pv a[aria-current=page]{text-decoration-thickness:3px;text-underline-offset:5px}
+[hidden]{display:none!important}main:focus{outline:none}
+.start{padding-block:40px 72px}
+.start .logo{width:150px;height:auto}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;margin-top:12px}
+.two a{color:var(--steel);text-decoration:none;display:flex;flex-direction:column;gap:14px}
+.two img{width:100%;height:auto;border:1px solid var(--line);border-radius:4px;box-shadow:0 14px 34px rgba(21,32,43,.16)}
+.two h2{font-size:clamp(1.8rem,3.2vw,2.5rem)}
+.two .open{color:var(--blue);font-weight:600;font-size:17px;text-decoration:underline;text-underline-offset:4px}
+.two a:hover .open{color:var(--blue-dark)}
+.two .m{font-weight:600;color:var(--body)}
+@media (max-width:760px){.start{padding-block:28px 48px}.two{grid-template-columns:minmax(0,1fr);gap:44px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="pv"><div class="wrap"><p>Design preview by Putnam Lead Group. Not the live site.</p>
+<nav aria-label="Preview pages"><a href="#start">Start</a><a href="#production">Production</a><a href="#welding">Welding</a></nav></div></div>
+<div id="shell" hidden><div class="topbar"><div class="wrap"><span class="addr">3816 Reid St, Palatka, FL 32177</span><span>Mon–Fri 8 AM–5 PM · <a href="tel:3863362905">386-336-2905</a></span></div></div>
+<header class="hdr"><div class="wrap">
+<a class="brand" href="https://www.piercemetalfab.com/" target="_blank" rel="noopener"><img class="logo" src="img/logo-dark.png" alt="Pierce Metal Fabrication" width="267" height="128"></a>
+<div class="hdr-actions"><a class="btn sm quote-btn" href="https://www.piercemetalfab.com/manufacturing/#rfq" target="_blank" rel="noopener">Request a Quote</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div>
+<nav class="nav" id="nav" aria-label="Main">
+<a href="https://www.piercemetalfab.com/manufacturing/" target="_blank" rel="noopener">Manufacturing</a>
+<a href="https://www.piercemetalfab.com/laser-cutting/" target="_blank" rel="noopener">Laser Cutting</a>
+<a href="https://www.piercemetalfab.com/tube-laser-cutting/" target="_blank" rel="noopener">Tube Laser</a>
+<a href="https://www.piercemetalfab.com/press-brake/" target="_blank" rel="noopener">Press Brake</a>
+<a href="https://www.piercemetalfab.com/finishing/" target="_blank" rel="noopener">Finishing</a>
+<a href="https://www.piercemetalfab.com/projects/" target="_blank" rel="noopener">Projects</a>
+<a href="https://www.piercemetalfab.com/about/" target="_blank" rel="noopener">About</a>
+<a href="https://www.piercemetalfab.com/contact/" target="_blank" rel="noopener">Contact</a>
+</nav>
+</div></header></div>
+<main id="main" tabindex="-1">
+<section data-view="start"><div class="wrap start stack-lg">
+<img class="logo" src="img/logo-dark.png" alt="Pierce Metal Fabrication" width="267" height="128">
+<div class="stack" style="max-width:46em"><h1 class="display" style="font-size:clamp(2.3rem,5vw,3.6rem)">Your first two new pages</h1>
+<p class="lead">Both use your current header, footer, type and colors, so they can go straight into the site you have. Links to your other pages open the live site.</p>
+<p class="body">Boxes marked <span class="fill">Keith to confirm</span> are facts we need from you. There are two on each page.</p></div>
+<div class="two">
+<a href="#production"><img src="img/thumb-production.jpg" alt="Top of the production and repeat orders page" width="1100" height="825"><span class="m">January</span><h2 class="display">Production and repeat orders</h2><span class="body">For purchasing managers who will order the same parts again.</span><span class="open">Open this page</span></a>
+<a href="#welding"><img src="img/thumb-welding.jpg" alt="Top of the welding and welded assemblies page" width="1100" height="825"><span class="m">February</span><h2 class="display">Welding and welded assemblies</h2><span class="body">For engineers and buyers who need the whole assembly, not loose parts.</span><span class="open">Open this page</span></a>
+</div></div></section>
+<section data-view="production" hidden>
+<section class="band-white"><div class="wrap hero split">
+<div class="stack-lg"><p class="eyebrow muted"><a href="https://www.piercemetalfab.com/" target="_blank" rel="noopener">Home</a> / <a href="https://www.piercemetalfab.com/manufacturing/" target="_blank" rel="noopener">Manufacturing</a> / Production</p>
+<h1 class="display">Production runs and repeat orders</h1>
+<p class="lead">Prove the part out once. After that, your cut programs, nests and bend setups stay on file under your part number and revision, and you reorder with a PO or take scheduled releases against a blanket order.</p>
+<div class="btns"><a class="btn" href="https://www.piercemetalfab.com/manufacturing/#rfq" target="_blank" rel="noopener">Request a quote</a><a class="btn outline" href="tel:3863362905">Call 386-336-2905</a></div></div>
+<div class="photo "><img src="img/steel-frames-production.jpg" alt="Dozens of matching welded steel tube frames stacked on a pallet after a production run" width="1200" height="1020" style="object-position:50% 50%" fetchpriority="high"></div>
+</div></section>
+<section class="band-dark" aria-label="Shop capacity"><div class="wrap stats">
+<div><b>5</b><span>Fiber lasers: four plate, one tube</span></div>
+<div><b>12 kW</b><span>Exchange table for thick plate</span></div>
+<div><b>145 ton</b><span>8 ft CNC press brake, plus a 36" 25-ton</span></div>
+<div><b>15,000</b><span>Square feet of shop in Palatka</span></div>
+</div></section>
+<section class="band-white section"><div class="wrap stack-lg">
+<div class="stack" style="max-width:44em"><h2 class="display">From first PO to scheduled releases</h2><p class="lead">The setup work happens one time. Every order after that starts from the saved job.</p></div>
+<h3 class="phase">Done once</h3>
+<ol class="once">
+<li><b>You send the RFQ</b><span>Models, prints, yearly quantity and release size.</span></li>
+<li><b>We quote it</b><span>Pricing by quantity break within 24 hours, usually sooner, plus any change that makes the part cheaper or stronger.</span></li>
+<li><b>PO and first article</b><span>We make the first parts and check them against your print before the run.</span></li>
+<li><b>The job goes on file</b><span>Cut program, nest and bend setup, saved by part number and revision.</span></li>
+</ol>
+<div class="again">
+<div><h3 class="phase">Every release after that</h3>
+<ol class="loop">
+<li><b>You call for parts</b><span>Send a PO with the part number and quantity, or let the blanket schedule run.</span></li>
+<li><b>We pull the saved job</b><span>Same programs and setups, then cut, formed, welded and finished in one shop.</span></li>
+<li><b>We kit, pack and ship</b><span>Labeled your way and shipped anywhere in the USA.</span></li>
+</ol></div>
+<div><h3 class="phase">One yearly quantity, many shipments</h3>
+<ol class="rel"><li><svg viewBox="0 0 80 62" aria-hidden="true"><path d="M8 4H39V24H8ZM41 4H72V24H41ZM8 26H39V46H8ZM41 26H72V46H41Z" fill="#fff"/><path d="M4 49H76V53H4ZM8 53H18V60H8ZM35 53H45V60H35ZM62 53H72V60H62Z" fill="#9FB4FF"/></svg>Release 1</li><li><svg viewBox="0 0 80 62" aria-hidden="true"><path d="M8 4H39V24H8ZM41 4H72V24H41ZM8 26H39V46H8ZM41 26H72V46H41Z" fill="#fff"/><path d="M4 49H76V53H4ZM8 53H18V60H8ZM35 53H45V60H35ZM62 53H72V60H62Z" fill="#9FB4FF"/></svg>Release 2</li><li><svg viewBox="0 0 80 62" aria-hidden="true"><path d="M8 4H39V24H8ZM41 4H72V24H41ZM8 26H39V46H8ZM41 26H72V46H41Z" fill="#fff"/><path d="M4 49H76V53H4ZM8 53H18V60H8ZM35 53H45V60H35ZM62 53H72V60H62Z" fill="#9FB4FF"/></svg>Release 3</li><li><svg viewBox="0 0 80 62" aria-hidden="true"><path d="M8 4H39V24H8ZM41 4H72V24H41ZM8 26H39V46H8ZM41 26H72V46H41Z" fill="#fff"/><path d="M4 49H76V53H4ZM8 53H18V60H8ZM35 53H45V60H35ZM62 53H72V60H62Z" fill="#9FB4FF"/></svg>Release 4</li><li><svg viewBox="0 0 80 62" aria-hidden="true"><path d="M8 4H39V24H8ZM41 4H72V24H41ZM8 26H39V46H8ZM41 26H72V46H41Z" fill="#fff"/><path d="M4 49H76V53H4ZM8 53H18V60H8ZM35 53H45V60H35ZM62 53H72V60H62Z" fill="#9FB4FF"/></svg>Release 5</li><li><svg viewBox="0 0 80 62" aria-hidden="true"><path d="M8 4H39V24H8ZM41 4H72V24H41ZM8 26H39V46H8ZM41 26H72V46H41Z" fill="#fff"/><path d="M4 49H76V53H4ZM8 53H18V60H8ZM35 53H45V60H35ZM62 53H72V60H62Z" fill="#9FB4FF"/></svg>Balance</li></ol>
+<p class="note">Example schedule. You set the release size and the dates.</p></div>
+</div>
+</div></section>
+<section class="section"><div class="wrap split top" style="gap:40px">
+<div class="stack-lg" style="flex:1 1 340px"><h2 class="display">What we save</h2><p class="body" style="font-size:1.1rem">Reorders come out like the first run because they start from the same files.</p>
+<p class="body"><b>Print changed?</b> Send the new revision with your PO. We build to the revision on the PO, so old and new versions don't get mixed.</p></div>
+<div class="table-box" style="flex:2 1 560px"><table class="spec" style="min-width:0">
+<caption>Filed under your part number and revision</caption>
+<thead><tr><th scope="col">On file</th><th scope="col">What it is</th></tr></thead><tbody>
+<tr><th scope="row">Cut program</th><td class="t">The path the plate or tube laser follows to cut your part</td></tr>
+<tr><th scope="row">Nest</th><td class="t">How your parts are laid out on the sheet</td></tr>
+<tr><th scope="row">Bend setup</th><td class="t">How the press brake is set to form the part</td></tr>
+</tbody></table></div>
+</div></section>
+<section class="band-gray section"><div class="wrap duo">
+<div><div class="photo wide"><img src="img/pallet-by-press-brake.jpg" alt="Wrapped and strapped pallet of finished parts beside the CNC press brake" width="970" height="1040" style="object-position:50% 50%" loading="lazy"></div>
+<h2 class="display sm">Blanket orders</h2>
+<p class="body">Set a yearly quantity, and we ship releases when your line needs them, at a locked price. Your floor holds one release at a time, not the whole year.</p>
+<p class="ask"><span class="fill">Keith to confirm</span> How long a blanket price stays locked, and how much notice a release needs.</p>
+</div>
+<div><div class="photo wide"><img src="img/brackets-shipping.jpg" alt="Stacks of cut aluminum brackets beside boxes ready to ship" width="1050" height="930" style="object-position:50% 50%" loading="lazy"></div>
+<h2 class="display sm">Kitting by assembly</h2>
+<p class="body">Cut, bent, hardware and powder coated parts are bagged and labeled by assembly, so your team opens one kit and starts building. Tell us how your line wants them grouped and marked.</p>
+<p class="ask"><span class="fill">Keith to confirm</span> Whether finished parts can be held at the shop between releases.</p>
+</div>
+</div></section>
+<section class="section"><div class="wrap stack-lg">
+<h2 class="display">Runs from the shop floor</h2>
+<div class="grid wide">
+<figure><div class="photo "><img src="img/diamond-plate-boxes.jpg" alt="Pallet stacked high with welded aluminum diamond plate boxes" width="880" height="830" style="object-position:50% 50%" loading="lazy"></div><figcaption><b>Diamond plate boxes</b><br><span>A full pallet of welded aluminum boxes from one production run</span></figcaption></figure>
+<figure><div class="photo "><img src="img/aluminum-frames-run.jpg" alt="Stacks of matching welded aluminum door frames" width="1110" height="840" style="object-position:50% 50%" loading="lazy"></div><figcaption><b>Aluminum door frames</b><br><span>A matching set, cut, fit and welded</span></figcaption></figure>
+<figure><div class="photo "><img src="img/tube-pallet-strapped.jpg" alt="Strapped pallet of cut square tube ready to ship" width="975" height="900" style="object-position:50% 50%" loading="lazy"></div><figcaption><b>Cut square tube</b><br><span>Strapped to the pallet and ready to ship</span></figcaption></figure>
+</div></div></section>
+<section class="section tight"><div class="wrap split" style="gap:16px;align-items:stretch">
+<div class="panel dark" style="flex:2 1 520px"><h2 class="display sm">New part: what to send</h2>
+<ul class="checks"><li><b>STEP or DXF</b> for each part</li><li><b>PDF print</b> with revision and tolerances</li><li><b>Yearly quantity</b> and release size</li><li><b>Material and finish</b> spec</li><li><b>Hardware</b> by part number</li><li><b>Packaging</b>, labeling or kitting needs</li></ul></div>
+<div class="panel" style="flex:1 1 300px"><h2 class="display sm">Reorder: what to send</h2>
+<ul class="list body" style="font-size:15px"><li>Your PO number</li><li>Part number and revision</li><li>Quantity and the date you need it</li></ul><p class="body" style="font-size:15px">No new drawings needed unless the print changed.</p></div>
+</div></section>
+<section class="section tight"><div class="wrap"><div class="cta"><div><h2 class="display sm">Price a year of parts</h2><p>Send the print, the yearly quantity and the release size. Quotes go out within 24 hours, usually sooner.</p></div><div class="btns cta-b"><a class="btn white" href="https://www.piercemetalfab.com/manufacturing/#rfq" target="_blank" rel="noopener">Request a quote</a><a class="btn outline-white" href="tel:3863362905">Call 386-336-2905</a></div></div></div></section>
+</section>
+<section data-view="welding" hidden>
+<section class="band-dark"><div class="wrap hero split">
+<div class="stack-lg"><p class="eyebrow muted"><a href="https://www.piercemetalfab.com/" target="_blank" rel="noopener">Home</a> / <a href="https://www.piercemetalfab.com/manufacturing/" target="_blank" rel="noopener">Manufacturing</a> / Welding</p>
+<h1 class="display">Welding and welded assemblies</h1>
+<p class="lead">MIG, TIG and laser welding on steel, stainless and aluminum, in the same shop that cuts, bends and powder coats the parts. Send the print for the assembly and get it back finished.</p>
+<div class="btns"><a class="btn white" href="https://www.piercemetalfab.com/manufacturing/#rfq" target="_blank" rel="noopener">Request a quote</a><a class="btn outline-white" href="tel:3863362905">Call 386-336-2905</a></div></div>
+<div class="photo "><img src="img/tig-aluminum-boxes.jpg" alt="Stack of TIG-welded aluminum boxes with stainless latches on the welding table" width="915" height="820" style="object-position:50% 50%" fetchpriority="high"></div>
+</div></section>
+<section class="section"><div class="wrap stack-lg">
+<div class="stack" style="max-width:44em"><h2 class="display">Three processes, and where each one fits</h2><p class="lead">If your print calls out the weld, we build to the print. If it doesn't, tell us how the part is used and which faces show.</p></div>
+<div class="proc">
+<article><svg viewBox="0 0 320 180" role="img" aria-label="MIG gun feeding wire into the corner of a joint"><rect x="16" y="146" width="288" height="20" fill="#AAB6C0"/><rect x="180" y="40" width="20" height="106" fill="#C4CDD5"/><path d="M180 122V146H156Q172 140 180 122Z" fill="#1E46C8"/><g transform="translate(168 136) rotate(-42)"><line x1="0" y1="0" x2="0" y2="-30" stroke="#1E46C8" stroke-width="3.5"/><path d="M-13-26H13L16-62H-16Z" fill="#3E4B56"/><rect x="-11" y="-128" width="22" height="67" fill="#15202B"/></g><text x="212" y="66" font-family="IBM Plex Sans,sans-serif" font-size="14" fill="#15202B">Wire feeds</text><text x="212" y="84" font-family="IBM Plex Sans,sans-serif" font-size="14" fill="#15202B">through the gun</text></svg><div class="in"><h3>MIG</h3><p>Wire feeds without stopping, so long joints go quickly. A common choice for frames, carts and skids, and for volume work in general.</p></div></article>
+<article><svg viewBox="0 0 320 180" role="img" aria-label="TIG torch with a tungsten tip and a separate filler rod"><rect x="16" y="146" width="288" height="20" fill="#AAB6C0"/><rect x="180" y="40" width="20" height="106" fill="#C4CDD5"/><path d="M180 122V146H156Q172 140 180 122Z" fill="#1E46C8"/><line x1="22" y1="128" x2="160" y2="138" stroke="#1E46C8" stroke-width="4"/><g transform="translate(166 134) rotate(-32)"><path d="M-2.5-34H2.5L0-6Z" fill="#15202B"/><path d="M-9-30H9L12-54H-12Z" fill="#F1C9B8" stroke="#3E4B56" stroke-width="1.5"/><rect x="-8" y="-124" width="16" height="70" fill="#15202B"/></g><text x="16" y="110" font-family="IBM Plex Sans,sans-serif" font-size="14" fill="#15202B">Filler rod</text><text x="212" y="66" font-family="IBM Plex Sans,sans-serif" font-size="14" fill="#15202B">Fine tungsten</text><text x="212" y="84" font-family="IBM Plex Sans,sans-serif" font-size="14" fill="#15202B">arc</text></svg><div class="in"><h3>TIG</h3><p>Slower, with close control of heat and filler. It leaves a clean, even bead, which suits aluminum, stainless and joints people will see.</p></div></article>
+<article><svg viewBox="0 0 320 180" role="img" aria-label="Laser welding head focused on a thin seam"><rect x="16" y="140" width="143" height="13" fill="#AAB6C0"/><rect x="161" y="140" width="143" height="13" fill="#C4CDD5"/><path d="M155 139H165L162 154H158Z" fill="#1E46C8"/><path d="M150 72H170L161 139H159Z" fill="#9FB4FF"/><path d="M142 48H178L172 74H148Z" fill="#3E4B56"/><rect x="142" y="0" width="36" height="48" fill="#15202B"/><text x="194" y="92" font-family="IBM Plex Sans,sans-serif" font-size="14" fill="#15202B">Focused beam</text><text x="194" y="124" font-family="IBM Plex Sans,sans-serif" font-size="14" fill="#15202B">Narrow weld</text></svg><div class="in"><h3>Laser</h3><p>A narrow beam puts less heat into the part, so thin sheet moves less and needs less cleanup. It works best where parts fit tightly.</p></div></article>
+</div>
+<div class="asks">
+<p class="ask"><span class="fill">Keith to confirm</span> Thinnest and thickest material you weld in each process.</p>
+<p class="ask"><span class="fill">Keith to confirm</span> Largest and heaviest assembly you can weld and move.</p>
+</div>
+</div></section>
+<section class="band-white section" style="border-top:1px solid var(--line)"><div class="wrap stack-lg">
+<div class="stack" style="max-width:44em"><h2 class="display">Tab-and-slot parts locate themselves</h2><p class="lead">We cut the tabs and slots into the tube and plate on our own lasers. The parts lock into position before welding, so frames go together square with less fixturing, on the first one and on every repeat.</p></div>
+<ol class="tabs">
+<li><svg viewBox="16 0 290 266" aria-hidden="true"><polygon points="122.0,99.0 286.5,194.0 191.3,249.0 26.7,154.0" fill="#DCE3E9"/><polygon points="26.7,154.0 191.3,249.0 191.3,258.0 26.7,163.0" fill="#AAB6C0"/><polygon points="286.5,194.0 191.3,249.0 191.3,258.0 286.5,203.0" fill="#8593A0"/><polygon fill="#15202B" points="112.5,142.5 140.2,158.5 129.8,164.5 102.1,148.5"/><polygon fill="#15202B" points="183.5,183.5 211.2,199.5 200.8,205.5 173.1,189.5"/><line x1="102.1" y1="123.5" x2="102.1" y2="148.5" stroke="#1E46C8" stroke-width="1.5" stroke-dasharray="4 4"/><line x1="129.8" y1="139.5" x2="129.8" y2="164.5" stroke="#1E46C8" stroke-width="1.5" stroke-dasharray="4 4"/><line x1="173.1" y1="164.5" x2="173.1" y2="189.5" stroke="#1E46C8" stroke-width="1.5" stroke-dasharray="4 4"/><line x1="200.8" y1="180.5" x2="200.8" y2="205.5" stroke="#1E46C8" stroke-width="1.5" stroke-dasharray="4 4"/><polygon points="111.6,106.0 139.3,122.0 130.7,127.0 102.9,111.0" fill="#9FB4FF"/><polygon points="102.9,111.0 130.7,127.0 130.7,139.0 102.9,123.0" fill="#1E46C8"/><polygon points="139.3,122.0 130.7,127.0 130.7,139.0 139.3,134.0" fill="#152F86"/><polygon points="182.6,147.0 210.3,163.0 201.7,168.0 174.0,152.0" fill="#9FB4FF"/><polygon points="174.0,152.0 201.7,168.0 201.7,180.0 174.0,164.0" fill="#1E46C8"/><polygon points="210.3,163.0 201.7,168.0 201.7,180.0 210.3,175.0" fill="#152F86"/><polygon points="90.8,32.0 231.1,113.0 222.5,118.0 82.2,37.0" fill="#9FB4FF"/><polygon points="82.2,37.0 222.5,118.0 222.5,180.0 82.2,99.0" fill="#1E46C8"/><polygon points="231.1,113.0 222.5,118.0 222.5,180.0 231.1,175.0" fill="#152F86"/></svg><b>Cut</b><span>Tabs on one part, matching slots in the other.</span></li>
+<li><svg viewBox="16 44 290 222" aria-hidden="true"><polygon points="122.0,99.0 286.5,194.0 191.3,249.0 26.7,154.0" fill="#DCE3E9"/><polygon points="26.7,154.0 191.3,249.0 191.3,258.0 26.7,163.0" fill="#AAB6C0"/><polygon points="286.5,194.0 191.3,249.0 191.3,258.0 286.5,203.0" fill="#8593A0"/><polygon points="90.8,69.0 231.1,150.0 222.5,155.0 82.2,74.0" fill="#9FB4FF"/><polygon points="82.2,74.0 222.5,155.0 222.5,217.0 82.2,136.0" fill="#1E46C8"/><polygon points="231.1,150.0 222.5,155.0 222.5,217.0 231.1,212.0" fill="#152F86"/></svg><b>Fit</b><span>Tabs drop into the slots and set the position.</span></li>
+<li><svg viewBox="16 44 290 222" aria-hidden="true"><polygon points="122.0,99.0 286.5,194.0 191.3,249.0 26.7,154.0" fill="#DCE3E9"/><polygon points="26.7,154.0 191.3,249.0 191.3,258.0 26.7,163.0" fill="#AAB6C0"/><polygon points="286.5,194.0 191.3,249.0 191.3,258.0 286.5,203.0" fill="#8593A0"/><polygon points="90.8,69.0 231.1,150.0 222.5,155.0 82.2,74.0" fill="#9FB4FF"/><polygon points="82.2,74.0 222.5,155.0 222.5,217.0 82.2,136.0" fill="#1E46C8"/><polygon points="231.1,150.0 222.5,155.0 222.5,217.0 231.1,212.0" fill="#152F86"/><ellipse cx="79.6" cy="136.5" rx="6.5" ry="4.6" transform="rotate(30 79.6 136.5)" fill="#F5F7F8" stroke="#15202B" stroke-width="1.2"/><ellipse cx="87.4" cy="141.0" rx="6.5" ry="4.6" transform="rotate(30 87.4 141.0)" fill="#F5F7F8" stroke="#15202B" stroke-width="1.2"/><ellipse cx="95.2" cy="145.5" rx="6.5" ry="4.6" transform="rotate(30 95.2 145.5)" fill="#F5F7F8" stroke="#15202B" stroke-width="1.2"/><ellipse cx="102.9" cy="150.0" rx="6.5" ry="4.6" transform="rotate(30 102.9 150.0)" fill="#F5F7F8" stroke="#15202B" stroke-width="1.2"/><ellipse cx="110.7" cy="154.5" rx="6.5" ry="4.6" transform="rotate(30 110.7 154.5)" fill="#F5F7F8" stroke="#15202B" stroke-width="1.2"/><ellipse cx="118.5" cy="159.0" rx="6.5" ry="4.6" transform="rotate(30 118.5 159.0)" fill="#F5F7F8" stroke="#15202B" stroke-width="1.2"/><ellipse cx="126.3" cy="163.5" rx="6.5" ry="4.6" transform="rotate(30 126.3 163.5)" fill="#F5F7F8" stroke="#15202B" stroke-width="1.2"/><ellipse cx="134.1" cy="168.0" rx="6.5" ry="4.6" transform="rotate(30 134.1 168.0)" fill="#F5F7F8" stroke="#15202B" stroke-width="1.2"/><ellipse cx="141.9" cy="172.5" rx="6.5" ry="4.6" transform="rotate(30 141.9 172.5)" fill="#F5F7F8" stroke="#15202B" stroke-width="1.2"/><ellipse cx="149.7" cy="177.0" rx="6.5" ry="4.6" transform="rotate(30 149.7 177.0)" fill="#F5F7F8" stroke="#15202B" stroke-width="1.2"/><ellipse cx="157.5" cy="181.5" rx="6.5" ry="4.6" transform="rotate(30 157.5 181.5)" fill="#F5F7F8" stroke="#15202B" stroke-width="1.2"/><ellipse cx="165.3" cy="186.0" rx="6.5" ry="4.6" transform="rotate(30 165.3 186.0)" fill="#F5F7F8" stroke="#15202B" stroke-width="1.2"/><ellipse cx="173.1" cy="190.5" rx="6.5" ry="4.6" transform="rotate(30 173.1 190.5)" fill="#F5F7F8" stroke="#15202B" stroke-width="1.2"/><ellipse cx="180.9" cy="195.0" rx="6.5" ry="4.6" transform="rotate(30 180.9 195.0)" fill="#F5F7F8" stroke="#15202B" stroke-width="1.2"/><ellipse cx="188.7" cy="199.5" rx="6.5" ry="4.6" transform="rotate(30 188.7 199.5)" fill="#F5F7F8" stroke="#15202B" stroke-width="1.2"/><ellipse cx="196.5" cy="204.0" rx="6.5" ry="4.6" transform="rotate(30 196.5 204.0)" fill="#F5F7F8" stroke="#15202B" stroke-width="1.2"/><ellipse cx="204.3" cy="208.5" rx="6.5" ry="4.6" transform="rotate(30 204.3 208.5)" fill="#F5F7F8" stroke="#15202B" stroke-width="1.2"/><ellipse cx="212.1" cy="213.0" rx="6.5" ry="4.6" transform="rotate(30 212.1 213.0)" fill="#F5F7F8" stroke="#15202B" stroke-width="1.2"/><ellipse cx="219.9" cy="217.5" rx="6.5" ry="4.6" transform="rotate(30 219.9 217.5)" fill="#F5F7F8" stroke="#15202B" stroke-width="1.2"/></svg><b>Weld</b><span>The joint is welded with the parts already in place.</span></li>
+</ol>
+<p class="body">No tabs in your model? We can design them in when we quote the job.</p>
+</div></section>
+<section class="band-dark section"><div class="wrap stack-lg">
+<div class="stack" style="max-width:44em"><h2 class="display">Cut, formed, welded and coated under one roof</h2><p class="lead">One PO covers the whole assembly, and it never waits on a truck between vendors.</p></div>
+<ol class="roof">
+<li><div class="photo "><img src="img/tube-pallet-strapped.jpg" alt="Pallet of cut square steel tube" width="975" height="900" style="object-position:50% 50%" loading="lazy"></div><h3>Cut</h3><p>Five fiber lasers for plate, sheet and tube, including a 12 kW table.</p><a href="https://www.piercemetalfab.com/laser-cutting/" target="_blank" rel="noopener">Laser specs →</a></li>
+<li><div class="photo "><img src="img/pallet-by-press-brake.jpg" alt="Pallet of finished parts beside the red CNC press brake" width="970" height="1040" style="object-position:50% 50%" loading="lazy"></div><h3>Form</h3><p>An 8 ft 145-ton brake and a 36" 25-ton precision brake.</p><a href="https://www.piercemetalfab.com/press-brake/" target="_blank" rel="noopener">Brake specs →</a></li>
+<li><div class="photo "><img src="img/steel-frames-production.jpg" alt="Welded steel tube frames stacked in the shop" width="1200" height="1020" style="object-position:50% 50%" loading="lazy"></div><h3>Weld</h3><p>MIG, TIG and laser, for frames, boxes, carts and full production runs.</p></li>
+<li><div class="photo "><img src="img/safety-yellow-frames.jpg" alt="Welded tube frames powder coated safety yellow" width="1280" height="1050" style="object-position:50% 50%" loading="lazy"></div><h3>Coat</h3><p>Powder coated in house, in an oven about 10 × 7 × 30 ft.</p><a href="https://www.piercemetalfab.com/finishing/" target="_blank" rel="noopener">Finishing details →</a></li>
+</ol></div></section>
+<section class="section"><div class="wrap stack-lg">
+<h2 class="display">Assemblies we've welded</h2>
+<div class="grid wide">
+<figure><div class="photo "><img src="img/aluminum-carts.jpg" alt="Welded aluminum shelf carts built for a manufacturing line" width="1133" height="850" style="object-position:50% 50%" loading="lazy"></div><figcaption><b>Production carts</b><br><span>Welded aluminum shelf carts for a manufacturing line</span></figcaption></figure>
+<figure><div class="photo "><img src="img/aluminum-frames-run.jpg" alt="Stacks of matching welded aluminum door frames" width="1110" height="840" style="object-position:50% 50%" loading="lazy"></div><figcaption><b>Aluminum door frames</b><br><span>A matching set, cut, fit and welded</span></figcaption></figure>
+<figure><div class="photo "><img src="img/diamond-plate-boxes.jpg" alt="Pallet stacked high with welded aluminum diamond plate boxes" width="880" height="830" style="object-position:50% 50%" loading="lazy"></div><figcaption><b>Diamond plate boxes</b><br><span>Welded aluminum boxes from one production run</span></figcaption></figure>
+</div></div></section>
+<section class="section tight"><div class="wrap split" style="gap:16px;align-items:stretch">
+<div class="panel dark" style="flex:2 1 520px"><h2 class="display sm">What to send for a weldment</h2>
+<ul class="checks"><li><b>STEP file</b> of the full assembly</li><li><b>PDF print</b> with weld callouts and revision</li><li><b>Material</b> for each part</li><li><b>Faces that show</b>, and areas to keep clear of weld or powder</li><li><b>Finish and hardware</b>, by part number</li><li><b>Yearly quantity</b> and release size</li></ul></div>
+<div class="panel" style="flex:1 1 300px"><h2 class="display sm">Ordering it again?</h2><p class="body">Cut programs, nests and bend setups are saved by part number and revision, so the next run starts from the same parts.</p><p><a href="#production" style="font-weight:600;display:inline-block;padding:10px 0">How repeat orders work →</a></p></div>
+</div></section>
+<section class="section tight"><div class="wrap"><div class="cta"><div><h2 class="display sm">Quote a welded assembly</h2><p>Send the STEP file and the print. Quotes go out within 24 hours, usually sooner.</p></div><div class="btns cta-b"><a class="btn white" href="https://www.piercemetalfab.com/manufacturing/#rfq" target="_blank" rel="noopener">Request a quote</a><a class="btn outline-white" href="tel:3863362905">Call 386-336-2905</a></div></div></div></section>
+</section>
+</main>
+<div id="foot" hidden><footer class="ftr"><div class="wrap">
+<div class="cols">
+<div><img class="flogo" src="img/logo-white.png" alt="Pierce Metal Fabrication" width="267" height="128"><span>3816 Reid St<br>Palatka, FL 32177</span><a class="tel" href="tel:3863362905">386-336-2905</a></div>
+<div><b>Services</b><a href="https://www.piercemetalfab.com/manufacturing/" target="_blank" rel="noopener">Manufacturing</a><a href="https://www.piercemetalfab.com/laser-cutting/" target="_blank" rel="noopener">Laser cutting</a><a href="https://www.piercemetalfab.com/tube-laser-cutting/" target="_blank" rel="noopener">Tube laser cutting</a><a href="https://www.piercemetalfab.com/press-brake/" target="_blank" rel="noopener">Forming and bending</a><a href="https://www.piercemetalfab.com/finishing/" target="_blank" rel="noopener">Finishing and hardware</a></div>
+<div><b>Company</b><a href="https://www.piercemetalfab.com/about/" target="_blank" rel="noopener">About</a><a href="https://www.piercemetalfab.com/projects/" target="_blank" rel="noopener">Projects</a><a href="https://www.piercemetalfab.com/manufacturing/#rfq" target="_blank" rel="noopener">Request a quote</a><a href="https://www.piercemetalfab.com/contact/" target="_blank" rel="noopener">Contact</a></div>
+<div><b>Hours</b><span>Mon–Fri 8 AM–5 PM</span><span>Pickup by appointment</span><a href="https://www.facebook.com/p/Pierce-Metal-Fabrication-LLC-61583500711119/" target="_blank" rel="noopener">Facebook</a></div>
+</div>
+<div class="base">© 2026 Pierce Metal Fab · Palatka, Florida</div>
+</div></footer></div>
+<script>
+(function(){
+var T={start:'Pierce page previews',production:"Production Runs & Repeat Orders | Pierce Metal Fab",welding:"Welding & Welded Assemblies | Pierce Metal Fab"};
+var main=document.getElementById('main'),b=document.querySelector('.menu-btn'),n=document.getElementById('nav');
+function menu(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu'}
+b.addEventListener('click',function(){menu(!n.classList.contains('open'))});
+function show(e){
+var v=location.hash.slice(1);if(!T[v])v='start';
+document.querySelectorAll('[data-view]').forEach(function(s){s.hidden=s.dataset.view!==v});
+document.getElementById('shell').hidden=document.getElementById('foot').hidden=v==='start';
+document.querySelectorAll('.pv a').forEach(function(a){a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+document.title=T[v];menu(false);window.scrollTo(0,0);if(e)main.focus({preventScroll:true});
+}
+document.querySelector('.skip').addEventListener('click',function(e){e.preventDefault();main.focus()});
+window.addEventListener('hashchange',show);show();
+})();
+</script>
+</body>
+</html>
