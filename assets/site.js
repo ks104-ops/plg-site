@@ -149,4 +149,13 @@
     window.addEventListener('resize', updateRail, { passive: true });
     updateRail();
   }
+
+  // Phone menu: close after a tap on a link, or on Escape
+  var menu = document.querySelector('details.menu');
+  if (menu) {
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) menu.open = false; });
+    menu.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+    });
+  }
 })();

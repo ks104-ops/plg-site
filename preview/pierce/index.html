@@ -61,8 +61,8 @@ p{margin:0}
 
 /* header */
 .topbar{background:var(--steel);color:var(--on-dark);font-family:var(--f-mono);font-size:13px}
-.topbar .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-block:7px}
-.topbar a{color:var(--white);text-decoration:none}
+.topbar .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;align-items:center;padding-block:0}
+.topbar a{color:var(--white);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 10px;margin:0 -10px}
 @media (max-width:700px){.topbar .addr{display:none}}
 .hdr{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
 .hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;padding-block:12px;flex-wrap:wrap}
@@ -82,7 +82,7 @@ p{margin:0}
   .nav a{padding:12px 0;border-bottom:1px solid var(--line-soft)}
   .nav a[aria-current=page]{border-bottom-color:var(--line-soft)}
 }
-@media (max-width:480px){.hdr .wrap{column-gap:10px}.brand{gap:8px;min-width:0}.brand .mark{width:34px;height:34px;font-size:19px}.brand .name{font-size:20px}.hdr .quote-btn{display:none}.hdr-actions{margin-left:auto}}
+@media (max-width:480px){.hdr .wrap{column-gap:10px}.brand{gap:8px;min-width:0}.brand .mark{width:34px;height:34px;font-size:19px}.brand .name{font-size:20px}.quote-btn .long{display:none}.hdr .quote-btn{padding-inline:14px;min-height:44px}.hdr-actions{margin-left:auto}}
 
 /* sections */
 .section{padding-block:72px}
@@ -326,7 +326,7 @@ table.spec td.t{font-family:var(--f-body);font-size:15px;color:var(--body)}
 <div id="shell" hidden><div class="topbar"><div class="wrap"><span class="addr">3816 Reid St, Palatka, FL 32177</span><span>Mon–Fri 8 AM–5 PM · <a href="tel:3863362905">386-336-2905</a></span></div></div>
 <header class="hdr"><div class="wrap">
 <a class="brand" href="https://www.piercemetalfab.com/" target="_blank" rel="noopener"><img class="logo" src="img/logo-dark.png" alt="Pierce Metal Fabrication" width="267" height="128"></a>
-<div class="hdr-actions"><a class="btn sm quote-btn" href="https://www.piercemetalfab.com/manufacturing/#rfq" target="_blank" rel="noopener">Request a Quote</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div>
+<div class="hdr-actions"><a class="btn sm quote-btn" href="https://www.piercemetalfab.com/manufacturing/#rfq" target="_blank" rel="noopener"><span class="long">Request a </span>Quote</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div>
 <nav class="nav" id="nav" aria-label="Main">
 <a href="https://www.piercemetalfab.com/manufacturing/" target="_blank" rel="noopener">Manufacturing</a>
 <a href="https://www.piercemetalfab.com/laser-cutting/" target="_blank" rel="noopener">Laser Cutting</a>
