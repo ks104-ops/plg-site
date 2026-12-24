@@ -549,6 +549,7 @@ ${[
         <p class="tag">Start here</p>
         <h3>Local listing cleanup</h3>
         <p class="price">$${B.cleanup}<small>one time</small></p>
+        <p class="pay-after">You pay after it&rsquo;s done</p>
         <p>${CLEANUP_PROMISE}</p>
         ${checks(CLEANUP_ITEMS.slice(0, 4))}
         <p class="your-part"><strong>Your part:</strong> about 10 minutes to give us access and enter a code or two. We do the rest.</p>
@@ -622,6 +623,7 @@ ${pageHero(items, 'Pricing', `Two prices.<br>No surprises.`, `A $${B.cleanup} on
         <p class="tag">Start here</p>
         <h3>Local listing cleanup</h3>
         <p class="price">$${B.cleanup}<small>one time</small></p>
+        <p class="pay-after">You pay after it&rsquo;s done</p>
         <p>For one location. ${CLEANUP_PROMISE}</p>
         ${checks(CLEANUP_ITEMS)}
         <p class="your-part"><strong>Your part:</strong> about 10 minutes to give us access and enter a code or two. We do the rest.${PAY_LINE ? ' ' + PAY_LINE : ''}</p>
