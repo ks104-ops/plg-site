@@ -43,13 +43,6 @@ button,input,select,textarea{font-family:inherit}
 
 @media(max-width:699px){.pbar{font-size:13px!important}}
 .pbar{background:var(--mist);font-size:14px;line-height:1.35;padding-top:8px;padding-bottom:8px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;justify-content:space-between}
-.sw{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
-.seg{display:flex;border:1px solid #87968d;border-radius:3px;overflow:hidden;background:#fff}
-.seg button{min-height:44px;padding:4px 13px;border:0;border-radius:0;background:transparent;color:var(--ink);font-weight:600;font-size:14px;line-height:1.2;cursor:pointer;touch-action:manipulation}
-.seg button[aria-pressed=true]{background:var(--green);color:#fff}
-.seg button:focus-visible{outline-offset:-4px;outline-color:#7fb0ff}
-.sw small{font-size:13px;color:var(--soft)}
-@media(max-width:699px){.sw>span{position:absolute;left:-999px}}
 
 header{position:-webkit-sticky;position:sticky;top:0;z-index:20;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:70px;border-bottom:1px solid var(--line)}
 .mark{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);min-height:48px}
@@ -189,10 +182,9 @@ footer .blank{align-self:start;width:100%;max-width:360px}
 <body>
 <a class="skip" href="#main" id="skip">Skip to the page</a>
 <div class="pbar w"><span>Design preview by Putnam Lead Group. Not the live site.</span>
- <div class="sw" role="group" aria-label="See it as"><span>See it as:</span><div class="seg"><button type="button" data-n="scoop" aria-pressed="true">Scoop There It Is</button><button type="button" data-n="eub" aria-pressed="false">Eubanks Lawn &amp; Lights</button></div><small>Eubanks is an example name, not checked or registered.</small></div>
 </div>
 <header class="w">
- <a class="mark" href="#home" id="logo"><svg viewBox="0 0 34 34" aria-hidden="true"><path fill="#17382c" d="M0 0h34v34H0z"/><path d="M6 21 17 11l11 10M10 26h14" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="17" cy="11" r="3.4" fill="#ffdca6"/></svg><span><b data-b="w1"></b><i data-b="w2"></i></span></a>
+ <a class="mark" href="#home" id="logo" aria-label="Scoop There It Is Services, home"><svg viewBox="0 0 34 34" aria-hidden="true"><path fill="#17382c" d="M0 0h34v34H0z"/><path d="M6 21 17 11l11 10M10 26h14" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="17" cy="11" r="3.4" fill="#ffdca6"/></svg><span><b>Scoop There It Is</b><i>Lawn care and lights</i></span></a>
  <nav class="nav" id="nav" aria-label="Main"><a href="#lawn-care">Lawn care</a><a href="#christmas-lights">Christmas lights</a><a href="#pet-waste">Pet waste</a><a href="#areas">Areas</a><a href="#faq">Questions</a><a href="#about">About</a></nav>
  <div class="hr"><a class="btn" href="#quote">Get a quote</a><button id="mb" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg width="20" height="14" aria-hidden="true"><path d="M0 2h20M0 12h20" stroke="currentColor" stroke-width="2"/></svg></button></div>
 </header>
@@ -200,7 +192,7 @@ footer .blank{align-self:start;width:100%;max-width:360px}
 
 <section id="v-home">
  <div class="hero dk">
-  <div class="txt w"><h1 tabindex="-1" data-b="hero"></h1><p data-b="lead"></p><a class="btn" href="#quote">Get a quote</a></div>
+  <div class="txt w"><h1 tabindex="-1">The yard looks good. Then the lights come on.</h1><p>Lawn care, Christmas lights and pet waste pickup in Palatka and nearby. Run by Ryan Eubanks.</p><a class="btn" href="#quote">Get a quote</a></div>
   <div class="shot" id="scene"><picture><source media="(max-width:1099px)" srcset="img/house-day-m.jpg" width="1060" height="900"><img class="" src="img/house-day-l.jpg" width="1760" height="1020" alt="Rendering of a white Florida house with a striped green lawn" fetchpriority="high" decoding="async"></picture><picture><source media="(max-width:1099px)" data-srcset="img/house-dusk-m.jpg" width="1060" height="900"><img class="dusk" data-src="img/house-dusk-l.jpg" width="1760" height="1020" alt="" decoding="async"></picture><picture><source media="(max-width:1099px)" data-srcset="img/house-warm-m.jpg" width="1060" height="900"><img class="lit" data-src="img/house-warm-l.jpg" width="1760" height="1020" alt="" decoding="async"></picture><p class="cap">Rendering for this preview. Ryan’s real jobs go here.</p></div>
   <div class="ctl w"><label class="lab" for="tod">Slide to turn the lights on</label><div class="dial"><button type="button" id="bd" aria-pressed="true">Day</button><input type="range" id="tod" min="0" max="100" value="0" step="1"><button type="button" id="bn" aria-pressed="false">Night</button></div></div>
  </div>
@@ -254,7 +246,7 @@ footer .blank{align-self:start;width:100%;max-width:360px}
 </section>
 </main>
 <div class="ask band w dk" id="ask"><h2>Tell Ryan about your yard</h2><p>A few lines is plenty: your town, what you need, and how big the job is.</p><a class="btn" href="#quote">Get a quote</a></div>
-<footer class="w dk"><div><b class="n" data-b="full"></b><p>Lawn care, Christmas lights and pet waste pickup. Palatka, Florida.</p><p>Weekdays, 7 AM to 7 PM</p><p class="ex" hidden style="font-size:15px">Example name for this preview, not checked or registered. The business today is Scoop There It Is Services.</p></div><nav aria-label="Footer"><a href="#lawn-care">Lawn care</a><a href="#christmas-lights">Christmas lights</a><a href="#pet-waste">Pet waste</a><a href="#areas">Areas</a><a href="#faq">Questions</a><a href="#about">About</a><a href="#quote">Quote</a></nav><div class="blank"><b>Ryan to confirm</b><span>Phone number customers should use</span></div></footer>
+<footer class="w dk"><div><b class="n">Scoop There It Is Services</b><p>Lawn care, Christmas lights and pet waste pickup. Palatka, Florida.</p><p>Weekdays, 7 AM to 7 PM</p></div><nav aria-label="Footer"><a href="#lawn-care">Lawn care</a><a href="#christmas-lights">Christmas lights</a><a href="#pet-waste">Pet waste</a><a href="#areas">Areas</a><a href="#faq">Questions</a><a href="#about">About</a><a href="#quote">Quote</a></nav><div class="blank"><b>Ryan to confirm</b><span>Phone number customers should use</span></div></footer>
 <script>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 /* day to night: dusk fades in, then the lights come on from left to right */
@@ -279,13 +271,9 @@ const QA=[['Which towns do you cover?','Palatka, East Palatka, Fleming Island, S
 $('#faqs').innerHTML=QA.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
 const ld=document.createElement('script');ld.type='application/ld+json';ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:QA.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))});document.head.append(ld);
 
-/* name switch */
-const N={scoop:{w1:'Scoop There It Is',w2:'Services',hero:'The yard looks good. Then the lights come on.',lead:'Lawn care, Christmas lights and pet waste pickup in Palatka and nearby. Run by Ryan Eubanks.',full:'Scoop There It Is Services'},eub:{w1:'Eubanks',w2:'Lawn & Lights',hero:'Sharp lawn by day. Bright house by night.',lead:'Lawn care and Christmas lights in Palatka and nearby, from Ryan Eubanks. Pet waste pickup too.',full:'Eubanks Lawn & Lights'}};
 const TT={home:'Lawn care and Christmas lights in Palatka','lawn-care':'Lawn care in Palatka, FL','christmas-lights':'Christmas light installation in Palatka, FL','pet-waste':'Pet waste pickup in Palatka, FL',areas:'Areas served near Palatka, FL',faq:'Questions and answers',about:'About Ryan Eubanks',quote:'Get a quote'};
-let nm='scoop',cur='home',first=true;
-const title=()=>document.title=`${TT[cur]} | ${nm==='eub'?N.eub.full:N.scoop.w1}`;
-const name=k=>{nm=k;$$('[data-b]').forEach(e=>e.textContent=N[k][e.dataset.b]);$$('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===k));$$('.ex').forEach(e=>e.hidden=k!=='eub');$('#logo').setAttribute('aria-label',N[k].full+', home');title()};
-$$('.seg button').forEach(b=>b.addEventListener('click',()=>name(b.dataset.n)));name('scoop');
+let cur='home',first=true;
+const title=()=>document.title=`${TT[cur]} | Scoop There It Is`;
 
 /* pages */
 const nav=$('#nav'),mb=$('#mb'),menu=o=>{nav.classList.toggle('open',o);mb.setAttribute('aria-expanded',o)};
